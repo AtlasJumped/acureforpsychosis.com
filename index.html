@@ -1,53 +1,1735 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HMR family site</title>
-<link rel="stylesheet" href="https://hmrfamily.life/x/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Cure for Psychosis</title>
+<meta name="description" content="No cure for everyone's psychosis exists. This is a free place for families to start: clear information with every source linked, a way to see how your family is doing, and a summary to bring to the care team.">
+<meta property="og:title" content="A Cure for Psychosis">
+<meta property="og:description" content="No cure for everyone's psychosis exists. This is a free place for families to start.">
+<style>:root{box-sizing:border-box}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --surface-2:#e2e6ec; --fg:#14171c; --muted:#47505e; --line:#bcc4cf;
+  --accent:#f6c61a; --accent-ink:#14171c; --accent-soft:#fdf1bf; --link:#0b4d6c;
+  --block:#14171c; --block-fg:#f7f4ea; --block-line:#14171c;
+  --danger:#9c2417; --danger-bg:#fde8e4; --ok:#17603d; --ok-bg:#e1f3e9;
+  --focus:#0b4d6c; --curve:#7c8797; --dot:#14171c; --shadow:0 1px 0 rgba(20,23,28,.08);
+  --font-body:"Atkinson Hyperlegible",Verdana,"Segoe UI",system-ui,sans-serif;
+  --font-head:"Bricolage Grotesque","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101318; --surface:#1a1f27; --surface-2:#262d38; --fg:#f3f1ea; --muted:#b4bdca; --line:#3d4756;
+    --accent:#f6c61a; --accent-ink:#14171c; --accent-soft:#3b3310; --link:#8fd0ea;
+    --block:#05070a; --block-fg:#f7f4ea; --block-line:#f3f1ea;
+    --danger:#ffa193; --danger-bg:#3a1915; --ok:#86d9ab; --ok-bg:#15301f;
+    --focus:#f6c61a; --curve:#8d98a8; --dot:#f3f1ea; --shadow:0 1px 0 rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101318; --surface:#1a1f27; --surface-2:#262d38; --fg:#f3f1ea; --muted:#b4bdca; --line:#3d4756;
+  --accent:#f6c61a; --accent-ink:#14171c; --accent-soft:#3b3310; --link:#8fd0ea;
+  --block:#05070a; --block-fg:#f7f4ea; --block-line:#f3f1ea;
+  --danger:#ffa193; --danger-bg:#3a1915; --ok:#86d9ab; --ok-bg:#15301f;
+  --focus:#f6c61a; --curve:#8d98a8; --dot:#f3f1ea; --shadow:0 1px 0 rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--font-body); font-size:18px; line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 var(--s7);
+  overflow-wrap:break-word;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.page{max-width:1040px;margin-inline:auto;display:flex;flex-direction:column;gap:var(--s5)}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6.2vw,3.3rem);font-weight:700}
+h2{font-size:clamp(1.5rem,4.2vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:700}
+h4{font-size:1.05rem;font-weight:700}
+p,ul,ol{margin:0;max-width:65ch}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:var(--s2)}
+a{color:var(--link);text-underline-offset:.15em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.small{font-size:.9rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:var(--s4)}
+.stack-lg{display:flex;flex-direction:column;gap:var(--s6)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.row > *{min-width:0}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:2px solid var(--fg);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);padding-block:var(--s3)}
+.brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none;color:var(--fg);min-width:0}
+.brand svg{flex:none;width:34px;height:34px}
+.brand b{font-family:var(--font-head);font-size:1.15rem;line-height:1.1}
+.brand span{display:block;font-size:.8rem;color:var(--muted)}
+.heart-l{fill:var(--accent)} .heart-r{fill:var(--block)} .heart-o{fill:none;stroke:var(--block-line);stroke-width:2.5;stroke-linejoin:round}
+.menu-btn{display:none}
+nav.main{display:flex;flex-wrap:wrap;gap:var(--s2)}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1.5px solid var(--line);border-radius:4px;
+  background:var(--surface);color:var(--fg);text-decoration:none;font-size:1rem}
+nav.main a[aria-current="page"]{background:var(--block);color:var(--block-fg);border-color:var(--block-line)}
+nav.main a:hover{border-color:var(--fg)}
+@media (max-width:760px){
+  .menu-btn{display:inline-flex}
+  nav.main{flex-direction:column}
+  nav.main a{width:100%}
+}
+
+/* crisis strip */
+.crisis{background:var(--block);color:var(--block-fg);border:2px solid var(--block-line);border-radius:6px;padding:var(--s3) var(--s4);
+  display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:baseline}
+.crisis strong{color:var(--accent)}
+.crisis p{max-width:none}
+.crisis .num{font-family:var(--font-head);font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;user-select:all;color:var(--accent)}
+.crisis a{color:var(--block-fg)}
+
+/* buttons and inputs */
+button,.btn{font:inherit;font-weight:700;min-height:48px;padding:0 var(--s4);border-radius:4px;border:2px solid var(--fg);
+  background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none;text-align:center}
+button:hover,.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent);filter:brightness(.94)}
+.btn-dark{background:var(--block);color:var(--block-fg);border-color:var(--block-line)}
+.btn-dark:hover{background:var(--block);filter:brightness(1.4)}
+.btn-quiet{border-color:var(--line);font-weight:400}
+button[aria-pressed="true"]{background:var(--block);color:var(--block-fg);border-color:var(--block-line)}
+label{font-weight:700;display:block}
+.field{display:flex;flex-direction:column;gap:var(--s1);min-width:0}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+input[type=text],input[type=search],textarea,select{font:inherit;color:var(--fg);background:var(--surface);border:2px solid var(--muted);border-radius:4px;
+  padding:var(--s3);width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+textarea[readonly]{background:var(--surface-2);font-size:.95rem}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--fg);margin:0}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;flex-direction:column;gap:var(--s2)}
+legend{font-weight:700;padding:0;margin-bottom:var(--s2)}
+.choice{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border:1.5px solid var(--line);border-radius:4px;background:var(--surface);font-weight:400;cursor:pointer}
+.choice input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--fg)}
+.status{min-height:1.5em;color:var(--ok);font-weight:700}
+.status.err{color:var(--danger)}
+
+/* surfaces */
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:var(--s5);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.card-dark{background:var(--block);color:var(--block-fg);border:2px solid var(--block-line)}
+.card-dark a{color:var(--accent)}
+.card-dark .muted,.card-dark .small{color:var(--block-fg);opacity:.85}
+.card-yellow{background:var(--accent-soft);border-color:var(--accent)}
+.grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.grid > *{min-width:0}
+.tag{display:inline-flex;align-items:center;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px var(--s2);border-radius:3px;border:1.5px solid currentColor;width:fit-content}
+.tag-example{color:var(--danger);background:var(--danger-bg);border-style:dashed}
+.tag-v2{color:var(--muted)}
+.note{border-left:6px solid var(--accent);background:var(--surface);padding:var(--s3) var(--s4);border-radius:0 4px 4px 0}
+.note-danger{border-left-color:var(--danger);background:var(--danger-bg)}
+.kicker{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+hr{border:0;border-top:1.5px solid var(--line);margin:0;width:100%}
+
+/* home */
+.hero{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero-claim{display:flex;flex-direction:column;gap:var(--s4);padding-block:var(--s4)}
+.hero-claim h1 mark{background:var(--accent);color:var(--accent-ink);padding:0 .12em;border-radius:3px}
+.isnt{list-style:none;padding:0;gap:var(--s3)}
+.isnt li{display:flex;gap:var(--s3);align-items:flex-start}
+.isnt .pip{flex:none;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;margin-top:1px}
+.pip-no{background:var(--block);color:var(--block-fg);border:1.5px solid var(--block-line)}
+.pip-yes{background:var(--accent);color:var(--accent-ink)}
+.door{position:relative;padding-top:var(--s6)}
+.door::before{content:attr(data-n);position:absolute;top:var(--s3);left:var(--s5);font-family:var(--font-head);font-weight:700;font-size:.9rem;color:var(--muted);letter-spacing:.08em}
+.door .btn{margin-top:auto;align-self:flex-start}
+
+/* questions */
+.q-layout{display:grid;gap:var(--s5);grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.q-layout{grid-template-columns:minmax(0,1fr)}}
+.q-list{list-style:none;padding:0;gap:var(--s2);max-width:none}
+.q-list button{width:100%;justify-content:flex-start;text-align:left;font-weight:400;border-color:var(--line);padding:var(--s3);min-height:56px;line-height:1.3}
+.q-list button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-ink);font-weight:700}
+.view{border-top:4px solid var(--fg);padding-top:var(--s3);display:flex;flex-direction:column;gap:var(--s3)}
+.view h4{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.view-elv8{border-top-color:var(--accent)}
+.refs{font-size:.9rem;color:var(--muted)}
+.web{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4);padding:var(--s4);background:var(--surface-2);border-radius:6px}
+.web svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.web line{stroke:var(--fg);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}
+.web .node{position:relative;z-index:1;font-weight:400;line-height:1.25;padding:var(--s2) var(--s3);min-height:56px;border-color:var(--line)}
+.web .node-center{grid-column:1 / -1;justify-self:center;max-width:min(100%,360px);background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent-ink);border-radius:4px;
+  font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center}
+
+/* reflection */
+.curve{width:100%;height:auto;display:block;max-width:520px}
+.curve .band{fill:transparent}
+.curve .band-on{fill:var(--accent)}
+.curve .outline{fill:none;stroke:var(--fg);stroke-width:2.5}
+.curve .base{stroke:var(--fg);stroke-width:2.5}
+.curve .tick{stroke:var(--curve);stroke-width:1;stroke-dasharray:3 4}
+.curve text{font-family:var(--font-head);font-weight:700;font-size:17px;fill:var(--fg);text-anchor:middle;font-variant-numeric:tabular-nums}
+.curve text.cap{font-family:var(--font-body);font-weight:400;font-size:13px;fill:var(--muted)}
+.curve .dot-high{fill:var(--dot);stroke:var(--surface);stroke-width:2}
+.curve .dot-low{fill:var(--surface);stroke:var(--dot);stroke-width:2.5}
+.curve .dot-label{font-size:11px;fill:var(--surface);font-family:var(--font-body);font-weight:700}
+.curve .dot-label-low{fill:var(--dot)}
+.item{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media (max-width:760px){.item{grid-template-columns:minmax(0,1fr)}}
+.item .ends{display:flex;justify-content:space-between;gap:var(--s3);font-size:.88rem;color:var(--muted)}
+.item .ends span{max-width:45%}
+.item .ends span:last-child{text-align:right}
+.meaning{background:var(--accent-soft);border-radius:4px;padding:var(--s3);min-height:4.2em}
+.meaning b{font-family:var(--font-head);font-variant-numeric:tabular-nums}
+.flag{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border-radius:4px;background:var(--surface-2)}
+.flag .mark{flex:none;font-family:var(--font-head);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:2px var(--s2);border-radius:3px;background:var(--block);color:var(--block-fg);border:1px solid var(--block-line)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:.9rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2.5px solid var(--dot)}
+.legend i.high{background:var(--dot)}
+.progress{font-variant-numeric:tabular-nums}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:var(--s3);border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-head);background:var(--surface-2)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* community */
+.post{border-left:4px solid var(--line);padding-left:var(--s4);display:flex;flex-direction:column;gap:var(--s1)}
+.post .who{font-weight:700}
+
+footer{border-top:2px solid var(--fg);padding-top:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+@media (prefers-reduced-motion:no-preference){
+  button,.btn,nav.main a{transition:background-color .12s ease,border-color .12s ease}
+  .curve .band{transition:fill .15s ease}
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow" id="f-d"></p>
-    <h1 id="f-t">Loading</h1>
-    <p class="lead" id="f-p"></p>
-    <p><span class="tag">Idea stage: help us shape it</span></p>
-  </div>
+
+<div class="page">
+<header class="top">
+  <a class="brand" href="#home" aria-label="A Cure for Psychosis, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path class="heart-l" d="M20 36 C8 27 3 20 3 13.5 C3 8 7.2 4 12 4 C15.4 4 18.4 5.8 20 8.6 Z"/>
+      <path class="heart-r" d="M20 36 C32 27 37 20 37 13.5 C37 8 32.8 4 28 4 C24.6 4 21.6 5.8 20 8.6 Z"/>
+      <path class="heart-o" d="M20 36 C8 27 3 20 3 13.5 C3 8 7.2 4 12 4 C15.4 4 18.4 5.8 20 8.6 C21.6 5.8 24.6 4 28 4 C32.8 4 37 8 37 13.5 C37 20 32 27 20 36 Z"/>
+    </svg>
+    <span><b>A Cure for Psychosis</b><span>Free, no ads.</span></span>
+  </a>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Open menu</button>
 </header>
-<main id="main">
-  <section class="wrap">
-    <div class="idea">
-      <h2>What this could be</h2>
-      <p id="f-sub"></p><ul id="f-b"></ul>
+
+<nav class="main" id="main-nav" aria-label="Sections">
+  <a href="#home" data-nav="home">Start</a>
+  <a href="#family" data-nav="family">For families</a>
+  <a href="#questions" data-nav="questions">Questions</a>
+  <a href="#reflection" data-nav="reflection">Family reflection</a>
+  <a href="#packets" data-nav="packets">Packets</a>
+  <a href="#community" data-nav="community">Community</a>
+  <a href="#for-you" data-nav="for-you">Someone sent me here</a>
+  <a href="#clinicians" data-nav="clinicians">For professionals</a>
+  <a href="#model" data-nav="model">What we believe</a>
+  <a href="#concerns" data-nav="concerns">Concerned about this site?</a>
+  <a href="#sources" data-nav="sources">Sources</a>
+</nav>
+
+<aside class="crisis" aria-label="Crisis help in the United States">
+  <p><strong>In danger right now?</strong> Call <span class="num">911</span></p>
+  <p><strong>In crisis, or worried about someone?</strong> Call or text <span class="num">988</span>, the Suicide &amp; Crisis Lifeline. Free, any hour, any day. <a href="https://988lifeline.org/" target="_blank" rel="noopener">988lifeline.org</a></p>
+</aside>
+
+<main id="main" class="stack-lg">
+
+<!-- ============ HOME ============ -->
+<section data-route="home" class="stack-lg">
+  <div class="hero">
+    <div class="hero-claim">
+      <p class="kicker">Read this first</p>
+      <h1>No cure for everyone's psychosis exists. <mark>This site is a place to start.</mark></h1>
+      <p>We chose a bold name, so we owe you a plain answer. This site does not cure psychosis and nobody can sell you something that does. What we built is a free place for families: clear information with every source linked, a way to see how your family is doing, and a summary you can bring to the care team.</p>
+      <p>We believe in a future where psychosis is a smaller problem than it is today. Bringing families into care is one step toward it.</p>
     </div>
-    <div class="idea">
-      <h2>Help us build it</h2>
-      <p>This site is a starting point. What happens next depends on you. Use the buttons along the bottom of the page, or select any text to send us a note about it.</p>
-      <div class="steps">
-        <div><b>Design</b><br>Change how this page looks, then tell us what you like.</div>
-        <div><b>Speak here</b><br>Say your idea out loud. It turns into text and comes straight to us.</div>
-        <div><b>React</b><br>Pick a feeling and point at the part of the page that caused it.</div>
-        <div><b>Want to build this?</b><br>If you want to build this idea with us, or own it, tell us.</div>
+    <div class="card card-dark">
+      <h3>What this is and what it is not</h3>
+      <ul class="isnt">
+        <li><span class="pip pip-no" aria-hidden="true">✕</span><span>It is not a cure, a diagnosis, a test or a treatment.</span></li>
+        <li><span class="pip pip-no" aria-hidden="true">✕</span><span>It does not replace a doctor, a therapist or a crisis line.</span></li>
+        <li><span class="pip pip-no" aria-hidden="true">✕</span><span>It never tells anyone to start, stop or change a medicine.</span></li>
+        <li><span class="pip pip-yes" aria-hidden="true">✓</span><span>It is information for families, with sources you can check.</span></li>
+        <li><span class="pip pip-yes" aria-hidden="true">✓</span><span>It is a tool for the whole family to reflect, together.</span></li>
+        <li><span class="pip pip-yes" aria-hidden="true">✓</span><span>It is free. No ads. Nothing you type leaves your device, unless you choose to send us feedback.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stack">
+    <h2>Who are you here for?</h2>
+    <div class="grid">
+      <div class="card door" data-n="01">
+        <h3>I am worried about someone in my family</h3>
+        <p>What to do and what to avoid, answers to the questions families ask most, a family reflection, and a summary to hand to the doctor.</p>
+        <a class="btn btn-primary" href="#family">Open the family guide</a>
+      </div>
+      <div class="card door" data-n="02">
+        <h3>Someone asked me to look at this</h3>
+        <p>A page written for you, on your side of the story. No labels. You get the same questions your family answered, and room to say your piece.</p>
+        <a class="btn" href="#for-you">Open the page for me</a>
+      </div>
+      <div class="card door" data-n="03">
+        <h3>I am a mental health professional</h3>
+        <p>What a family may bring you from this site, the evidence it rests on, its limits, and how to tell us where we are wrong.</p>
+        <a class="btn" href="#clinicians">Open the professional view</a>
       </div>
     </div>
-    <div class="idea">
-      <h2>Who we are</h2>
-      <p><span class="f-d2"></span> is part of the <a href="https://hmrfamily.life/#experiment">HMR experiment</a>: a test bed of websites started by one person working with AI. The <a href="https://hmrfamily.life/">HMR family</a> sites are always free, forever. Experiment sites are ideas we are testing in the open. We will never ask you for money. If you want to support an idea, or want to buy something we make here, you are welcome to offer, and we will listen.</p>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="wrap">
-    <p><a class="btn" href="https://hmrfamily.life/">See all our sites</a> <a class="btn" href="https://claudebomb.com/">Key partner: claudebomb.com</a></p>
-    
+    <p>Does the name of this site worry you? <a href="#concerns">We wrote a page for that, and we want to hear it.</a></p>
   </div>
+
+  <div class="card">
+    <p class="kicker">How the information works</p>
+    <h3>We did the long search, and we show our work</h3>
+    <p>A search engine hands you a page of links and leaves the sorting to you. We sorted it. Each answer here keeps four voices apart so you can weigh them yourself:</p>
+    <div class="grid">
+      <div><h4>Family organizations</h4><p class="small">What groups like NAMI, Mind and Rethink tell families. Helpful and practical, but not medical advice.</p></div>
+      <div><h4>Research and official medical sources</h4><p class="small">Trials, reviews and government health pages, with how strong the evidence is.</p></div>
+      <div><h4>The law</h4><p class="small">What the rules are in the United States, why, and who disagrees with them.</p></div>
+      <div><h4>elevating team analysis</h4><p class="small">Our own view, labeled as opinion, built on the values on <a href="#model">this page</a>.</p></div>
+    </div>
+    <p class="small">Sources last checked on <span data-checked></span>. Every source is on the <a href="#sources">sources page</a>. We plan a regular refresh with dates on every item; in this preview the date above is the only one.</p>
+  </div>
+
+  <div class="card" id="free-app">
+    <p class="kicker">Part of the elevating family</p>
+    <h3>The elevating family of free sites</h3>
+    <p>This site is one of a family of free sites from the elevating team: no price, no ads. The others cover other needs. None of them is a treatment for psychosis.</p>
+    <a class="btn" href="https://elevat.ing/" target="_blank" rel="noopener">See all our sites at elevat.ing</a>
+  </div>
+</section>
+
+<!-- ============ FAMILY ============ -->
+<section data-route="family" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">For families</p>
+    <h1>You belong in the room</h1>
+    <p>Trials of family education and support mostly point the same way: relapse is less likely for the person, and the strain on relatives eases. In practice many families are left outside. This guide is for getting back in, calmly and usefully.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card card-yellow">
+      <h3>Things that tend to help</h3>
+      <ul id="do-list"></ul>
+    </div>
+    <div class="card">
+      <h3>Things that tend to backfire</h3>
+      <ul id="dont-list"></ul>
+    </div>
+  </div>
+  <p class="small" id="do-refs"></p>
+
+  <div class="stack">
+    <h2>Four things you can do here today</h2>
+    <div class="grid">
+      <div class="card door" data-n="A"><h3>Get your question answered</h3><p>Ten questions families ask, each one connected to the next. Search or browse.</p><a class="btn btn-primary" href="#questions">Browse the questions</a></div>
+      <div class="card door" data-n="B"><h3>See how your family is doing</h3><p>Every family member answers the same eight questions. You see where you agree, where you differ, and a next step.</p><a class="btn btn-primary" href="#reflection">Start the family reflection</a></div>
+      <div class="card door" data-n="C"><h3>Prepare a summary for the doctor</h3><p>A one-page, factual summary the care team can read in two minutes. You copy it and send it yourself.</p><a class="btn btn-primary" href="#packets">Build the packets</a></div>
+      <div class="card door" data-n="D"><h3>Share a gentler page</h3><p>The page for your family member has a softer tone and takes their side seriously. Read it first, then decide whether to share it.</p><a class="btn" href="#for-you">Read the page they would see</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Before you share anything with your family member</h3>
+    <ol>
+      <li>Do the family reflection yourselves first. Our rule: anyone who raises a concern about another person answers the same questions about themselves and the family.</li>
+      <li>Read the page your family member would see. If any line would land badly, do not send it yet.</li>
+      <li>Choose a calm moment. Say what you have noticed and that you care. Leave the link and give it time.</li>
+      <li>Tell the care team you are using this site, so a summary from you does not arrive as a surprise.</li>
+    </ol>
+    <p class="small">The friendlier link is planned as its own web address with its own design. For now it is a page inside this site.</p>
+  </div>
+
+  <div class="card">
+    <h3>Help for you, by phone</h3>
+    <p>The NAMI Family Caregiver HelpLine is free and confidential. It is staffed by caregivers, Monday to Friday, 10 a.m. to 10 p.m. Eastern time. It is not a crisis line.</p>
+    <div class="row">
+      <span>Call <b class="copy-text" id="nami-num">1-800-950-6264</b>, then press 4</span>
+      <button type="button" class="btn-quiet" data-copy="#nami-num">Copy number</button>
+    </div>
+    <p>Or text the word <b>Family</b> to <b>62640</b>.</p>
+    <p class="status" id="nami-status" role="status"></p>
+    <p class="refs" data-refs="namiCaregiver"></p>
+  </div>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section data-route="questions" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">Questions families ask</p>
+    <h1>One question leads to the next</h1>
+    <p>Pick a question or search. Each answer shows connected questions, because nobody arrives with only one.</p>
+  </div>
+  <div class="q-layout">
+    <div class="stack">
+      <form id="q-search-form" class="field" role="search">
+        <label for="q-search">Search the questions</label>
+        <input type="search" id="q-search" autocomplete="off" placeholder="For example: medication, doctor, crisis">
+      </form>
+      <p class="small" id="q-count" role="status"></p>
+      <ul class="q-list" id="q-list"></ul>
+    </div>
+    <article class="card" id="q-answer" aria-live="polite"></article>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section data-route="reflection" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">Family reflection</p>
+    <h1>Eight questions about the family, answered by everyone in it</h1>
+    <p>This is a reflection tool for the family. It does not assess any one person, diagnose anything or predict anything. Each family member answers the same eight questions about how the family is doing: what you know, how you talk, how worn out you are, and how well you are supported.</p>
+    <div class="note"><p><b>About the curve.</b> Each answer is one of five blocks. Block 3 sits under the middle of the curve and means "about what we would expect for a family going through this". Block 1 is where the family is strong. Block 5 is where it is struggling. The curve is a picture to think with. We have no population data behind it yet.</p></div>
+  </div>
+
+  <div class="card" id="example-banner">
+    <div class="row"><span class="tag tag-example">Example data</span><b>You are looking at a made-up family.</b></div>
+    <p>Dana, Sam and Riley are invented so you can see how the report works. Clear them to start your own. Answers stay in this browser on this device.</p>
+    <div class="row">
+      <button type="button" id="clear-example">Clear the example and start ours</button>
+      <span id="clear-confirm" hidden class="row"><b>Remove the example family?</b><button type="button" class="btn-dark" id="clear-yes">Remove it</button><button type="button" class="btn-quiet" id="clear-no">Keep it</button></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Who is answering now?</h3>
+    <div class="grid">
+      <div class="field"><label for="member-select">Family member</label><select id="member-select"></select></div>
+      <form id="member-form" class="stack">
+        <div class="field"><label for="member-name">Add a family member <span class="hint">First name or initials are enough</span></label><input type="text" id="member-name" maxlength="30" autocomplete="off"></div>
+        <div class="row"><button type="submit">Add this person</button><p class="status" id="member-status" role="status"></p></div>
+      </form>
+    </div>
+    <p class="progress" id="member-progress"></p>
+    <p class="small">Every question needs an answer. If you are unsure, pick your best guess and save it with low confidence. Low-confidence answers are kept apart in the report, so a guess never passes for certainty.</p>
+  </div>
+
+  <div class="stack" id="items"></div>
+
+  <div class="stack" id="report-wrap">
+    <h2>What the family sees together</h2>
+    <fieldset>
+      <legend>Which answers should the report use?</legend>
+      <div class="row">
+        <label class="choice"><input type="radio" name="view" id="view-all" value="all" checked> <span>All answers, low and high confidence together</span></label>
+        <label class="choice"><input type="radio" name="view" id="view-high" value="high"> <span>High-confidence answers only</span></label>
+      </div>
+    </fieldset>
+    <div class="legend"><span><i class="high"></i>High confidence</span><span><i></i>Low confidence</span><span>Letters are first initials</span></div>
+    <div class="stack" id="report"></div>
+    <p class="small">The report points out patterns in your own answers. It does not say who is right. Sharing choices such as hiding your answers from one person need accounts and are planned for version 2; for now everyone using this device sees everything.</p>
+  </div>
+</section>
+
+<!-- ============ PACKETS ============ -->
+<section data-route="packets" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">Packets</p>
+    <h1>Put what you know on one page</h1>
+    <p>An appointment is short, and the care team may never hear what the family has seen. A brief, factual page helps. You fill it in, copy it, and send or carry it yourself. In this preview nothing is sent from here and nothing leaves this device.</p>
+    <ol>
+      <li>Fill in the summary for the care team, on the left.</li>
+      <li>Call the clinic first. Say a short family summary is coming, and ask how they prefer to get it: patient portal, fax, or paper at the visit.</li>
+      <li>Tell your family member you are sharing it, when that is safe. Offer them the note on the right and <a href="#for-you">the page written for them</a>.</li>
+    </ol>
+    <div class="row"><span class="tag tag-example" id="packet-example-tag">Example data</span><button type="button" class="btn-quiet" id="packet-clear">Clear these forms</button><p class="status" id="packet-clear-status" role="status"></p></div>
+  </div>
+
+  <div class="grid">
+    <form class="card" id="doc-form">
+      <h2>Summary for the care team</h2>
+      <p class="small">Write what you saw and when. Leave out guesses about diagnosis. The clinician may listen to you without your family member's permission, but usually cannot tell you anything back without it.</p>
+      <div class="field"><label for="d-about">Who is this about? <span class="hint">Initials or first name</span></label><input type="text" id="d-about" maxlength="40" autocomplete="off"></div>
+      <div class="field"><label for="d-from">Who prepared it?</label><input type="text" id="d-from" maxlength="120" autocomplete="off"></div>
+      <fieldset>
+        <legend>Does this summary include your family member's own view?</legend>
+        <label class="choice"><input type="radio" name="d-self" id="d-self-no" value="no" checked> <span>No. Family members only.</span></label>
+        <label class="choice"><input type="radio" name="d-self" id="d-self-yes" value="yes"> <span>Yes. Their own words are included below.</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Does your family member know you are sharing this?</legend>
+        <label class="choice"><input type="radio" name="d-knows" id="d-knows-yes" value="yes"> <span>Yes</span></label>
+        <label class="choice"><input type="radio" name="d-knows" id="d-knows-no" value="no" checked> <span>Not yet</span></label>
+      </fieldset>
+      <p class="small">We suggest telling them whenever it is safe to. Trust is harder to rebuild than a care plan.</p>
+      <div class="field"><label for="d-noticed">What we have noticed <span class="hint">Facts and dates</span></label><textarea id="d-noticed"></textarea></div>
+      <div class="field"><label for="d-worry">What worries us most</label><textarea id="d-worry"></textarea></div>
+      <div class="field"><label for="d-well">What is going well</label><textarea id="d-well"></textarea></div>
+      <div class="field"><label for="d-own">Their own words <span class="hint">Only if they agreed to include them</span></label><textarea id="d-own"></textarea></div>
+      <div class="field"><label for="d-meds">Medicines, as we understand them <span class="hint">Optional. The clinician will correct this.</span></label><textarea id="d-meds"></textarea></div>
+      <div class="field"><label for="d-ask">Our questions for you</label><textarea id="d-ask"></textarea></div>
+      <div class="field"><label for="d-reach">How to reach us</label><input type="text" id="d-reach" maxlength="160" autocomplete="off"></div>
+      <label class="choice"><input type="checkbox" id="d-reflect" checked> <span>Add the family reflection summary</span></label>
+    </form>
+    <div class="card">
+      <h3>The page the care team gets</h3>
+      <div class="field"><label for="doc-out">Summary text</label><textarea id="doc-out" readonly rows="22"></textarea></div>
+      <div class="row"><button type="button" class="btn-primary" id="doc-copy">Copy the summary</button><p class="status" id="doc-status" role="status"></p></div>
+      <p class="small">Paste it into an email, a patient-portal message or a document. Printing from this page is not available yet.</p>
+      <p class="refs" data-refs="hhs2095,hhsGuide"></p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <form class="card" id="note-form">
+      <h2>A note for your family member</h2>
+      <p class="small">Sit down together as a family and agree on every line. Short and kind beats complete.</p>
+      <div class="field"><label for="n-to">Their name</label><input type="text" id="n-to" maxlength="40" autocomplete="off"></div>
+      <div class="field"><label for="n-from">From</label><input type="text" id="n-from" maxlength="120" autocomplete="off"></div>
+      <div class="field"><label for="n-love">What we love and admire about you</label><textarea id="n-love"></textarea></div>
+      <div class="field"><label for="n-seen">What we have noticed <span class="hint">Describe, without blame</span></label><textarea id="n-seen"></textarea></div>
+      <div class="field"><label for="n-change">What we will do differently</label><textarea id="n-change"></textarea></div>
+      <div class="field"><label for="n-ask">What we are asking of you</label><textarea id="n-ask"></textarea></div>
+      <label class="choice"><input type="checkbox" id="n-link" checked> <span>Mention the page written for them</span></label>
+    </form>
+    <div class="card">
+      <h3>The note they get</h3>
+      <div class="field"><label for="note-out">Note text</label><textarea id="note-out" readonly rows="16"></textarea></div>
+      <div class="row"><button type="button" class="btn-primary" id="note-copy">Copy the note</button><p class="status" id="note-status" role="status"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section data-route="community" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">Community</p>
+    <h1>Families who are in it too</h1>
+    <p>The first community in the elevating ecosystem is for people with a family member who is struggling. A real community needs sign-in, moderators and safety rules, so the live version comes in version 2. This page shows how it will feel.</p>
+    <div class="row"><span class="tag tag-example">Local demo</span><span class="small">Example posts are invented. Anything you post stays in this browser and reaches nobody.</span></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>House rules</h3>
+      <ul>
+        <li>Share your own story. Leave out names and details that could identify your family member.</li>
+        <li>No medical instructions. Say what worked for you and link the source.</li>
+        <li>If someone is in danger, call 911 or 988 first. A forum is too slow for that.</li>
+        <li>Disagree with ideas, kindly. Nobody here is the enemy.</li>
+      </ul>
+      <form id="post-form" class="stack">
+        <div class="field"><label for="post-name">Name to show <span class="hint">A first name or nickname</span></label><input type="text" id="post-name" maxlength="30" autocomplete="off"></div>
+        <div class="field"><label for="post-text">Your post</label><textarea id="post-text" maxlength="800"></textarea></div>
+        <div class="row"><button type="submit" class="btn-primary">Post to the demo board</button><p class="status" id="post-status" role="status"></p></div>
+      </form>
+    </div>
+    <div class="card"><h3>Recent posts</h3><div class="stack" id="posts"></div></div>
+  </div>
+  <p class="small">A separate community for people who want to help build the elevating sites is planned. It is not part of this site.</p>
+</section>
+
+<!-- ============ FOR YOU ============ -->
+<section data-route="for-you" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">A page for you</p>
+    <h1>Someone who cares about you sent you here</h1>
+    <p>Maybe life has felt scrambled lately. Maybe it has not, and you are tired of people saying so. Either way, this page is for you, and it starts with a question only you can answer.</p>
+  </div>
+
+  <div class="card">
+    <fieldset>
+      <legend>Which one is closer to your situation?</legend>
+      <div class="grid">
+        <button type="button" id="who-one" aria-pressed="false">One person has said they are worried about me</button>
+        <button type="button" id="who-many" aria-pressed="false">More than one person I care about has said it, for weeks or longer</button>
+      </div>
+    </fieldset>
+    <div id="who-out" class="stack" aria-live="polite">
+      <p class="muted">Choose one to see what we would say to you.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>What we think, plainly</h3>
+      <ul>
+        <li>Being different from the people around you is not an illness. Some people who see things differently are right.</li>
+        <li>Families get things wrong too. So on this site, anyone who raises a concern about you answers the same questions about themselves and the family.</li>
+        <li>Nobody is one snapshot. People move, week to week, for good reasons and bad ones.</li>
+        <li>You should have a say in your own care. That starts with being heard in your own words.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What we will not do</h3>
+      <ul>
+        <li>We will not diagnose you or guess what is "wrong".</li>
+        <li>We will not tell you to take, change or stop any medicine. If you are struggling or thinking about changing medication, talk to a clinician you trust first.</li>
+        <li>We will not send anything you write to anyone. You decide who sees it.</li>
+      </ul>
+      <p class="refs" data-refs="ceraso2020"></p>
+    </div>
+  </div>
+
+  <form class="card" id="say-form">
+    <h2>Say your piece</h2>
+    <p>Type as much as you want, as blunt as you want. If your browser allows it you can talk instead, then fix the text before you keep it. Some places to start:</p>
+    <ul>
+      <li>What is going well for you right now?</li>
+      <li>What is not going well?</li>
+      <li>What do you wish your family did differently? Your doctor? Everyone else?</li>
+      <li>Which ideas of yours are people not listening to?</li>
+      <li>If you take medicine: what is it like from the inside?</li>
+    </ul>
+    <div class="field"><label for="say-name">Your first name <span class="hint">Optional</span></label><input type="text" id="say-name" maxlength="40" autocomplete="off"></div>
+    <div class="field"><label for="say-text">In your own words</label><textarea id="say-text" rows="8"></textarea></div>
+    <div class="row">
+      <button type="button" id="say-mic" aria-pressed="false">Start talking</button>
+      <p class="status" id="say-mic-status" role="status"></p>
+    </div>
+    <div class="field"><label for="say-ask">One thing I want my family to do differently</label><input type="text" id="say-ask" maxlength="200" autocomplete="off"></div>
+  </form>
+
+  <div class="card">
+    <h3>Your note back</h3>
+    <p class="small">This closes the loop: your family wrote to you, and this is what goes back. Copy it, change it, send it or keep it. You could also give it to your doctor.</p>
+    <div class="field"><label for="say-out">Note text</label><textarea id="say-out" readonly rows="12"></textarea></div>
+    <div class="row"><button type="button" class="btn-primary" id="say-copy">Copy my note</button><p class="status" id="say-status" role="status"></p></div>
+    <p class="small">A reply from our AI that sorts what you wrote into "things others also report" and "things to raise with your family" is planned for version 2. It needs review by clinicians before we turn it on.</p>
+  </div>
+
+  <div class="card card-yellow">
+    <h3>Answer the same questions your family answered</h3>
+    <p>The family reflection asks about the family, not about you. Add yourself as a family member and your answers sit next to theirs, with the same weight.</p>
+    <a class="btn btn-dark" href="#reflection">Open the family reflection</a>
+  </div>
+</section>
+
+<!-- ============ CLINICIANS ============ -->
+<section data-route="clinicians" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">For mental health professionals</p>
+    <h1>A family may hand you a page from this site</h1>
+    <p>Here is what it is, what it rests on, and where it stops. We built this because family involvement has good trial evidence and patchy delivery. We would rather be corrected by you than be confidently wrong.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>What you may receive</h3>
+      <ul>
+        <li>A one-page family summary: dated observations, main worry, what is going well, questions for you.</li>
+        <li>A line stating whether the person's own view is included or the summary is from family members only.</li>
+        <li>A line stating whether the person knows the family is sharing it.</li>
+        <li>Optionally, a family reflection: where relatives place the family on knowledge, communication, strain and support, and where they disagree.</li>
+      </ul>
+    </div>
+    <div class="card card-dark">
+      <h3>What it is not</h3>
+      <ul>
+        <li>Not a validated instrument. No norms, no cut-offs, no scoring of the patient.</li>
+        <li>Not collateral history gathered by a clinician. It is unverified family report.</li>
+        <li>Not a request that you breach confidentiality. Families are told you may listen and may be unable to reply.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stack">
+    <h2>The evidence we lean on</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Finding</th><th>Source</th><th>Our caution</th></tr></thead>
+        <tbody id="evidence-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>The snapshot we show families</h3>
+      <ul>
+        <li>In the US RAISE trial, the median time with untreated psychosis before care was 74 weeks.</li>
+        <li>A review of 43 studies found that involving families takes a whole-team effort and leadership, well beyond training individual staff.</li>
+        <li>Federal privacy guidance says HIPAA does not stop a provider from listening to family.</li>
+      </ul>
+      <p class="refs" data-refs="kane2016,eassom2014,hhs2095"></p>
+    </div>
+    <div class="card">
+      <h3>Our view, for you to push on</h3>
+      <p>We think this field is still learning, and that the people in it do their best work when the patient, the family and the professional each put what they see on the table. We see professionals as the ones who can turn that fuller picture into care. This is an opinion of the elevating team.</p>
+      <p>A sign-in for professionals, with a way to review how we model families and to merge a patient's own input, is planned for version 2.</p>
+      <span class="tag tag-v2">Professional sign-in: coming in v2</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tell us where we are wrong</h3>
+    <p>Use the feedback box on the <a href="#concerns">concerns page</a>. You can send it to our team or copy it.</p>
+  </div>
+</section>
+
+<!-- ============ MODEL ============ -->
+<section data-route="model" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">The elevating health model, draft 1</p>
+    <h1>What the elevating team believes about mental health</h1>
+    <p>One page. This is where every "elevating team analysis" on this site comes from. It is a draft, it is opinion, and it will change as we learn.</p>
+  </div>
+  <ol class="grid" style="list-style:none;padding:0;max-width:none" id="beliefs"></ol>
+  <div class="card">
+    <h3>How our analysis is made</h3>
+    <p>For each question we read what family organizations say, what research and official medical sources say, and what the law says. Then we write our own view and label it. AI tools help us search and summarize. A person on the team is responsible for what is published. Where evidence is weak or mixed, we say so.</p>
+    <span class="tag tag-v2">Full elevating team values page: coming in v2</span>
+  </div>
+</section>
+
+<!-- ============ CONCERNS ============ -->
+<section data-route="concerns" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">If this site worries you</p>
+    <h1>You are right to look twice at a site with this name</h1>
+    <p>If you live with psychosis, love someone who does, or treat people who do, you have seen false promises before. We are sorry for every one of them. Here is exactly where we stand.</p>
+  </div>
+  <div class="grid">
+    <div class="card card-dark">
+      <h3>We do not claim a cure</h3>
+      <p>No cure for everyone's psychosis exists. We say so in the first line of the first page. Nothing here should delay or replace professional care.</p>
+    </div>
+    <div class="card">
+      <h3>What we do claim</h3>
+      <p>Families who are informed and included can help people do better today. We also believe in a future where psychosis is a smaller problem than it is now, and that including families is a step in that direction.</p>
+      <p class="refs" data-refs="rodolico2022,pharoah2010"></p>
+    </div>
+    <div class="card">
+      <h3>Why the name, then?</h3>
+      <p>People search for a cure when they are desperate. We want them to land somewhere honest, free and useful when they do.</p>
+    </div>
+  </div>
+  <form class="card" id="fb-form">
+    <h2>Tell us what you think we got wrong</h2>
+    <p class="small">Your feedback saves on this device. Press "Send to our team" to send us this box and nothing else, or copy it.</p>
+    <div class="field"><label for="fb-text">Your feedback</label><textarea id="fb-text" maxlength="2000"></textarea></div>
+    <div class="row"><button type="submit" class="btn-primary">Save my feedback</button><button type="button" id="fb-send">Send to our team</button><button type="button" id="fb-copy">Copy my feedback</button><p class="status" id="fb-status" role="status"></p></div>
+  </form>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section data-route="sources" class="stack-lg" hidden>
+  <div class="stack">
+    <p class="kicker">Sources</p>
+    <h1>Everything this site cites</h1>
+    <p>Each source was opened and read on <span data-checked></span>. Research papers link to their DOI or PubMed record. If a link is broken or a summary is unfair, tell us on the <a href="#concerns">concerns page</a>.</p>
+  </div>
+  <div class="stack" id="source-list"></div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>This site gives general information. It is not medical or legal advice, and it is not a cure.</b> Please work with a licensed professional on care decisions.</p>
+  <p class="small">Nothing you type is sent anywhere unless you press "Send to our team" on the feedback box. It is saved in this browser only and you can <button type="button" class="btn-quiet" id="wipe" style="min-height:36px;padding:0 8px">erase everything saved here</button> <span id="wipe-confirm" hidden><b>Erase all of it?</b> <button type="button" class="btn-dark" id="wipe-yes" style="min-height:36px;padding:0 8px">Erase</button> <button type="button" class="btn-quiet" id="wipe-no" style="min-height:36px;padding:0 8px">Keep</button></span> <span class="status" id="wipe-status" role="status"></span></p>
+  <p class="small">Part of the elevating family of free sites. <a href="https://elevat.ing/">See all our sites at elevat.ing</a>.</p>
 </footer>
-<div id="picker"></div>
-<script src="https://hmrfamily.life/x/site.js"></script>
-<script src="https://hmrfamily.life/x/app.js"></script>
-<script src="https://hmrfamily.life/x/hmr-dock.js?v=6.4.1" data-tier="experiment" data-design=".pk-open" data-design-panel=".pk-panel" defer></script>
-<script src="https://hmrfamily.life/x/hmr-aud.js?v=1" defer></script>
-</body>
-</html>
+</div>
+
+<script id="data">
+(function (root) {
+  'use strict';
+  var CHECKED = '2 December 2026';
+
+  /* Every source below was retrieved on the CHECKED date. kind: paper | official | org */
+  var SRC = {
+    rodolico2022: { kind: 'paper', short: 'Rodolico 2022', cite: 'Rodolico A, Bighelli I, Avanzato C, et al. Family interventions for relapse prevention in schizophrenia: a systematic review and network meta-analysis. Lancet Psychiatry. 2022.', url: 'https://doi.org/10.1016/S2215-0366(21)00437-5' },
+    bighelli2021: { kind: 'paper', short: 'Bighelli 2021', cite: 'Bighelli I, Rodolico A, Garcia-Mieres H, et al. Psychosocial and psychological interventions for relapse prevention in schizophrenia: a systematic review and network meta-analysis. Lancet Psychiatry. 2021.', url: 'https://doi.org/10.1016/S2215-0366(21)00243-1' },
+    pharoah2010: { kind: 'paper', short: 'Pharoah 2010 (Cochrane)', cite: 'Pharoah F, Mari J, Rathbone J, Wong W. Family intervention for schizophrenia. Cochrane Database of Systematic Reviews. 2010. PMID 21154340.', url: 'https://doi.org/10.1002/14651858.CD000088.pub2' },
+    kane2016: { kind: 'paper', short: 'Kane 2016 (RAISE)', cite: 'Kane JM, Robinson DG, Schooler NR, et al. Comprehensive versus usual community care for first-episode psychosis: 2-year outcomes from the NIMH RAISE Early Treatment Program. American Journal of Psychiatry. 2016.', url: 'https://doi.org/10.1176/appi.ajp.2015.15050632' },
+    correll2018: { kind: 'paper', short: 'Correll 2018', cite: 'Correll CU, Galling B, Pawar A, et al. Comparison of early intervention services vs treatment as usual for early-phase psychosis: a systematic review, meta-analysis, and meta-regression. JAMA Psychiatry. 2018.', url: 'https://doi.org/10.1001/jamapsychiatry.2018.0623' },
+    penttila2014: { kind: 'paper', short: 'Penttila 2014', cite: 'Penttila M, Jaaskelainen E, Hirvonen N, Isohanni M, Miettunen J. Duration of untreated psychosis as predictor of long-term outcome in schizophrenia: systematic review and meta-analysis. British Journal of Psychiatry. 2014.', url: 'https://doi.org/10.1192/bjp.bp.113.127753' },
+    dixon2011: { kind: 'paper', short: 'Dixon 2011', cite: 'Dixon LB, Lucksted A, Medoff DR, et al. Outcomes of a randomized study of a peer-taught Family-to-Family Education Program for mental illness. Psychiatric Services. 2011.', url: 'https://doi.org/10.1176/ps.62.6.pss6206_0591' },
+    butzlaff1998: { kind: 'paper', short: 'Butzlaff & Hooley 1998', cite: 'Butzlaff RL, Hooley JM. Expressed emotion and psychiatric relapse: a meta-analysis. Archives of General Psychiatry. 1998.', url: 'https://doi.org/10.1001/archpsyc.55.6.547' },
+    sin2017: { kind: 'paper', short: 'Sin 2017', cite: 'Sin J, Gillard S, Spain D, et al. Effectiveness of psychoeducational interventions for family carers of people with psychosis: a systematic review and meta-analysis. Clinical Psychology Review. 2017.', url: 'https://doi.org/10.1016/j.cpr.2017.05.002' },
+    yesufu2015: { kind: 'paper', short: 'Yesufu-Udechuku 2015', cite: 'Yesufu-Udechuku A, Harrison B, Mayo-Wilson E, et al. Interventions to improve the experience of caring for people with severe mental illness: systematic review and meta-analysis. British Journal of Psychiatry. 2015.', url: 'https://doi.org/10.1192/bjp.bp.114.147561' },
+    sin2022: { kind: 'paper', short: 'Sin 2022 (COPe-support)', cite: 'Sin J, Henderson C, Elkes J, et al. Effect of digital psychoeducation and peer support on the mental health of family carers supporting individuals with psychosis in England (COPe-support): a randomised clinical trial. Lancet Digital Health. 2022.', url: 'https://doi.org/10.1016/S2589-7500(22)00031-0' },
+    eassom2014: { kind: 'paper', short: 'Eassom 2014', cite: 'Eassom E, Giacco D, Dirik A, Priebe S. Implementing family involvement in the treatment of patients with psychosis: a systematic review of facilitating and hindering factors. BMJ Open. 2014.', url: 'https://doi.org/10.1136/bmjopen-2014-006108' },
+    lehrer2014: { kind: 'paper', short: 'Lehrer & Lorenz 2014', cite: 'Lehrer DS, Lorenz J. Anosognosia in schizophrenia: hidden in plain sight. Innovations in Clinical Neuroscience. 2014. PMID 25152841.', url: 'https://pubmed.ncbi.nlm.nih.gov/25152841/' },
+    lincoln2007: { kind: 'paper', short: 'Lincoln 2007', cite: 'Lincoln TM, Lullmann E, Rief W. Correlates and long-term consequences of poor insight in patients with schizophrenia. A systematic review. Schizophrenia Bulletin. 2007.', url: 'https://doi.org/10.1093/schbul/sbm002' },
+    ceraso2020: { kind: 'paper', short: 'Ceraso 2020 (Cochrane)', cite: 'Ceraso A, Lin JJ, Schneider-Thoma J, et al. Maintenance treatment with antipsychotic drugs for schizophrenia. Cochrane Database of Systematic Reviews. 2020.', url: 'https://doi.org/10.1002/14651858.CD008016.pub3' },
+    kisely2017: { kind: 'paper', short: 'Kisely 2017 (Cochrane)', cite: "Kisely SR, Campbell LA, O'Reilly R. Compulsory community and involuntary outpatient treatment for people with severe mental disorders. Cochrane Database of Systematic Reviews. 2017.", url: 'https://doi.org/10.1002/14651858.CD004408.pub5' },
+    freeman2019: { kind: 'paper', short: 'Freeman 2019', cite: 'Freeman AM, Tribe RH, Stott JCH, Pilling S. Open Dialogue: a review of the evidence. Psychiatric Services. 2019.', url: 'https://doi.org/10.1176/appi.ps.201800236' },
+    pilling2026: { kind: 'paper', short: 'Pilling 2026 (ODDESSI)', cite: 'Pilling S, Craig T, Clarke K, et al. Open Dialogue versus treatment as usual for adults presenting in crisis to mental health services in England (the ODDESSI Trial): a multisite cluster-randomised trial. Lancet Psychiatry. 2026.', url: 'https://doi.org/10.1016/S2215-0366(26)00229-4' },
+    dazzi2014: { kind: 'paper', short: 'Dazzi 2014', cite: 'Dazzi T, Gribble R, Wessely S, Fear NT. Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? Psychological Medicine. 2014.', url: 'https://doi.org/10.1017/S0033291714001299' },
+
+    nimh: { kind: 'official', short: 'NIMH', cite: 'National Institute of Mental Health. Understanding Psychosis. NIH Publication No. 23-MH-8110.', url: 'https://www.nimh.nih.gov/health/publications/understanding-psychosis' },
+    hhs2095: { kind: 'official', short: 'HHS HIPAA FAQ 2095', cite: 'US Department of Health and Human Services. What options do family members of an adult patient with mental illness have if they are concerned about the patient’s mental health and the patient refuses to agree to let a health care provider share information with the family? Content last reviewed 12 September 2017.', url: 'https://www.hhs.gov/hipaa/for-professionals/faq/2095/what-options-do-family-members-adult-patient-mental-illness-have-if-they-are-concerned-about.html' },
+    hhsGuide: { kind: 'official', short: 'HHS HIPAA guidance', cite: 'US Department of Health and Human Services, Office for Civil Rights. HIPAA Privacy Rule and Sharing Information Related to Mental Health.', url: 'https://www.hhs.gov/sites/default/files/hipaa-privacy-rule-and-sharing-info-related-to-mental-health.pdf' },
+    lifeline988: { kind: 'official', short: '988 Lifeline', cite: '988 Suicide & Crisis Lifeline. Call, text or chat, free and confidential, 24/7.', url: 'https://988lifeline.org/' },
+    samhsaEsmi: { kind: 'official', short: 'SAMHSA locator', cite: 'Substance Abuse and Mental Health Services Administration. Early Serious Mental Illness Treatment Locator.', url: 'https://www.samhsa.gov/find-help/locators/esmi' },
+    samhsaPad: { kind: 'official', short: 'SAMHSA advance directives guide', cite: 'Substance Abuse and Mental Health Services Administration. A Practical Guide to Psychiatric Advance Directives. Publication PEP19-PL-Guide-4.', url: 'https://library.samhsa.gov/product/practical-guide-psychiatric-advance-directives/pep19-pl-guide-4' },
+
+    namiFaq286: { kind: 'org', short: 'NAMI HelpLine: psychotic episode', cite: 'NAMI HelpLine Knowledge Center. How can I help my loved one during a psychotic episode? Updated 24 June 2026.', url: 'https://helplinefaqs.nami.org/article/286-how-can-i-help-my-loved-one-during-a-psychotic-episode' },
+    namiFaq642: { kind: 'org', short: 'NAMI HelpLine: caring conversation', cite: 'NAMI HelpLine Knowledge Center. How can I have a caring conversation with my loved one about getting help? Updated 17 July 2026.', url: 'https://helplinefaqs.nami.org/article/642-how-can-i-have-a-caring-conversation-with-my-loved-one-about-getting-help' },
+    namiCaregiver: { kind: 'org', short: 'NAMI Family Caregiver HelpLine', cite: 'National Alliance on Mental Illness. Family Caregiver HelpLine.', url: 'https://www.nami.org/nami-helpline/family-caregiver-helpline/' },
+    mind: { kind: 'org', short: 'Mind (UK)', cite: 'Mind. How can I help someone with schizophrenia? For friends and family. Published November 2020.', url: 'https://www.mind.org.uk/information-support/types-of-mental-health-problems/schizophrenia/for-friends-and-family/' },
+    rethink: { kind: 'org', short: 'Rethink Mental Illness (UK)', cite: 'Rethink Mental Illness. Mental illness and behaviour changes: a guide for families and carers. Updated November 2026.', url: 'https://www.rethink.org/advice-and-information/carers-hub/advice-for-loved-ones-and-carers/mental-illness-and-behaviour-changes-a-guide-for-families-and-carers/' },
+    tacFaq: { kind: 'org', short: 'Treatment Advocacy Center FAQ', cite: 'Treatment Advocacy Center. Frequently asked questions for families (PDF).', url: 'https://www.tac.org/wp-content/uploads/2023/12/FAQ-TAC-1.25-PDF.pdf' },
+    tacAot: { kind: 'org', short: 'Treatment Advocacy Center: AOT', cite: 'Treatment Advocacy Center. What is AOT?', url: 'https://www.tac.org/what-is-aot/' },
+    tacGrading: { kind: 'org', short: 'Treatment Advocacy Center: Grading the States', cite: 'Treatment Advocacy Center. Grading the States: an analysis of U.S. psychiatric treatment laws. Executive summary. 2020.', url: 'https://www.tac.org/wp-content/uploads/2023/11/Grading-the-States-2020-Executive-Summary.pdf' },
+    bazelon: { kind: 'org', short: 'Bazelon Center', cite: 'Judge David L. Bazelon Center for Mental Health Law. Forced Treatment.', url: 'https://www.bazelon.org/?p=2452' },
+    mha: { kind: 'org', short: 'Mental Health America', cite: 'Mental Health America. Involuntary mental health treatment (position statement).', url: 'https://mhanational.org/issues/involuntary-mental-health-treatment' }
+  };
+
+  var DO = [
+    { t: 'Stay calm and listen. Reflect back what you hear so the person feels understood.', s: ['namiFaq286'] },
+    { t: 'Respond to the feeling. "That sounds frightening" works where "that is not real" does not.', s: ['mind', 'namiFaq286'] },
+    { t: 'Describe what you have noticed, without judgment, at a low-stress time and place.', s: ['namiFaq642'] },
+    { t: 'Learn about psychosis as a family. Family education is one of the best-tested supports there is.', s: ['rodolico2022', 'dixon2011'] },
+    { t: 'Act early. Specialist early-psychosis teams get better results than usual care.', s: ['correll2018', 'nimh'] },
+    { t: 'Give the care team what you know. They are allowed to listen.', s: ['hhs2095'] },
+    { t: 'Plan for hard days while things are calm, and look after your own health.', s: ['mind', 'rethink'] }
+  ];
+  var DONT = [
+    { t: 'Do not argue about whether a belief is true. Logic rarely lands during a delusion.', s: ['rethink', 'namiFaq286'] },
+    { t: 'Do not pretend to agree with a belief you do not share either.', s: ['namiFaq286', 'rethink'] },
+    { t: 'Do not let criticism and blame become the tone at home. Studies link a critical, tense home to more relapse.', s: ['butzlaff1998'] },
+    { t: 'Do not push for anyone to stop a medicine suddenly. Talk to the prescriber about side effects and options.', s: ['ceraso2020', 'tacFaq'] },
+    { t: 'Do not wait when someone is in danger, or is not eating, drinking or keeping safe.', s: ['namiFaq286'] },
+    { t: 'Do not carry it alone. Carers who get education and support report less strain.', s: ['sin2017', 'yesufu2015'] }
+  ];
+
+  var QUESTIONS = [
+    {
+      id: 'no-insight', title: 'My loved one does not believe they are unwell',
+      keywords: 'insight anosognosia denial sick ill aware refuses help not sick nothing wrong',
+      lead: 'This is common and it has a clinical name. Arguing over who is right rarely helps. Listening often does.',
+      orgs: { text: 'NAMI’s HelpLine advice is to respond calmly, skip the debate about beliefs, and reflect back what you hear. You do not have to say a belief is true. Mind in the UK puts it as "focus on feelings, not experiences". Rethink adds that if your family member pushes you away, another trusted person, or a text or letter, can keep the door open. NAMI and the Treatment Advocacy Center both point families to a communication method called LEAP: listen, empathize, agree, partner.', s: ['namiFaq286', 'mind', 'rethink', 'namiFaq642', 'tacFaq'] },
+      research: { text: 'Clinicians call this poor insight, or anosognosia. One review reports it in 57 to 98 percent of people with schizophrenia, depending on how it is measured. A review of 88 studies found that insight goes with sticking to treatment in the short term. The long-term link is unclear, and more insight also went with more depression. On LEAP: we searched PubMed on 2 December 2026 and found no published randomized trial of the method itself. Treat it as a widely taught way of talking, not as a proven treatment.', s: ['lehrer2014', 'lincoln2007'] },
+      law: { text: 'No law requires an adult to agree that they are unwell. What the law allows when someone refuses care is covered under "My loved one refuses medication".', s: [] },
+      elv8: 'We hold two readings at once. One: reduced awareness can be part of the condition. Two: the family may have part of the picture wrong. That is why our family reflection puts the same questions to every relative, and why the page for your family member starts by taking their account seriously. Keep the relationship first. A person who feels heard is easier to help than a person who has been out-argued.',
+      related: ['refuses-medication', 'talk', 'doctor-wont-talk']
+    },
+    {
+      id: 'refuses-medication', title: 'My loved one refuses medication',
+      keywords: 'medicine meds pills antipsychotic stop stopped side effects force involuntary commitment court order AOT law rights',
+      lead: 'Start by asking why. Side effects are a real reason. The law gives adults the right to say no, with narrow exceptions that differ by state.',
+      orgs: { text: 'The Treatment Advocacy Center tells families that when side effects or a poor fit are the problem, the prescriber should work with the person to adjust the medicine, and that "communication with your loved one is key". Mind suggests asking what support the person actually wants, which can include reminders if they choose them.', s: ['tacFaq', 'mind'] },
+      research: { text: 'A Cochrane review found that staying on antipsychotic medicine prevents relapse far more than placebo for up to about two years. The same review found more movement problems, sedation and weight gain on the medicine, and its authors say the benefit has to be weighed against those effects. Family programs may also help people keep taking medicine they have agreed to.', s: ['ceraso2020', 'pharoah2010'] },
+      law: { text: 'What the law is: in the United States, involuntary treatment is set by state law and no two states take the same approach. State rules usually turn on danger to self, danger to others, or being unable to meet basic needs. Most states also allow court-ordered treatment in the community, called assisted outpatient treatment (AOT). Why the bar is high: taking away an adult’s freedom is treated as a grave step. Mental Health America calls psychiatric confinement "a substantial deprivation of liberty" and says people with mental health conditions "deserve the same degree of personal autonomy and legal protection as other people". Who disagrees, in both directions: the Treatment Advocacy Center promotes AOT for adults with serious mental illness and psychosis who struggle to stay in voluntary treatment. The Bazelon Center opposes involuntary outpatient commitment, calling forced treatment "a serious rights violation" that is "counterproductive" because fear of losing autonomy keeps people away from care. What trials show: a Cochrane review of three trials found no clear difference in service use, social functioning or quality of life between compulsory community treatment and voluntary care, with low to moderate quality evidence. This is general information, not legal advice. Laws change, so check your own state.', s: ['tacGrading', 'tacFaq', 'tacAot', 'mha', 'bazelon', 'kisely2017'] },
+      elv8: 'Ask what the medicine feels like from the inside and write the answer down word for word. Bring those words to the prescriber; the summary for the care team has a place for them. We do not tell anyone to start, stop or change a medicine. If you are struggling or thinking about changing medication, talk to a clinician you trust.',
+      related: ['no-insight', 'crisis', 'talk']
+    },
+    {
+      id: 'talk', title: 'How do I talk to them without a fight?',
+      keywords: 'conversation argue arguing communication LEAP listen tone criticism blame delusion beliefs voices',
+      lead: 'Pick a calm moment, describe what you have seen, respond to feelings, and stop before it turns into a debate.',
+      orgs: { text: 'NAMI suggests a low-stress time and place, such as a walk or a meal, and to "simply share what you’ve noticed". It also suggests linking help to something the person already cares about, like sleep. Mind offers a sentence to borrow: "That sounds really frightening, is there somebody you could talk to about it?" Rethink suggests setting a limit on how long you discuss a belief and taking breaks.', s: ['namiFaq642', 'mind', 'rethink'] },
+      research: { text: 'A meta-analysis of 27 studies found that "expressed emotion", a research measure of the family environment, reliably predicts relapse in schizophrenia. A Cochrane review found that family programs seem to lower it. This does not mean families cause psychosis. It means the tone at home is one thing a family can change.', s: ['butzlaff1998', 'pharoah2010'] },
+      law: null,
+      elv8: 'Aim for one good conversation, not one decisive conversation. If it heats up, say "I want to keep listening, and I need ten minutes", then come back. In the family reflection, look at the two communication questions together; relatives often rate the tone at home very differently, and that gap is worth talking about.',
+      related: ['no-insight', 'refuses-medication', 'my-own-health']
+    },
+    {
+      id: 'doctor-wont-talk', title: 'The doctor will not talk to me',
+      keywords: 'HIPAA privacy confidentiality consent permission provider psychiatrist share information release',
+      lead: 'The doctor may be unable to tell you anything. The doctor is still allowed to listen, and you are free to speak.',
+      orgs: { text: 'The Treatment Advocacy Center notes that families are not bound by HIPAA, so you can give a provider your family member’s history without a signed release, and you can ask the provider for general guidance on supporting someone at home. Mind says you should be able to talk with the care team about your own concerns even when medical details stay private.', s: ['tacFaq', 'mind'] },
+      research: { text: 'A review of 43 studies on involving families in psychosis care found that staff training alone is not enough. It takes a whole-team effort backed by leadership. Staff worries about power, bad outcomes and protecting the one-to-one relationship with the patient were common barriers.', s: ['eassom2014'] },
+      law: { text: 'Federal guidance says HIPAA "in no way prevents health care providers from listening to family members or other caregivers". A provider may share information with you when the patient agrees or does not object, in some situations when the patient cannot make decisions, and when there is "a serious and imminent threat" to someone’s health or safety. If a capable adult objects, the provider generally has to respect that. State law and clinic policy can add limits.', s: ['hhs2095', 'hhsGuide'] },
+      elv8: 'You can always give information. Write it down, keep it factual, and send it once; that is what the summary for the care team is for. Tell your family member you are doing it whenever that is safe. The provider decides what to do with what you send and may not be able to reply. Silence from the clinic does not mean nobody read it.',
+      related: ['no-insight', 'first-episode']
+    },
+    {
+      id: 'first-episode', title: 'This is new. Where do we start?',
+      keywords: 'first episode early warning signs young new onset beginning coordinated specialty care CSC program find treatment',
+      lead: 'Earlier is better. Look for a coordinated specialty care program for early psychosis and ask how families take part.',
+      orgs: { text: 'SAMHSA runs a free Early Serious Mental Illness Treatment Locator listing programs across the United States that offer medicine, therapy, family and peer support, and help with school and work. The NAMI Family Caregiver HelpLine can help you think through next steps.', s: ['samhsaEsmi', 'namiCaregiver'] },
+      research: { text: 'NIMH describes psychosis as "a collection of symptoms that affect the mind, where there has been some loss of contact with reality", most often starting from the late teens to the mid-20s. It describes coordinated specialty care as a team approach that includes family support and education. In the US RAISE trial, people in that kind of program stayed in treatment longer and improved more in quality of life than people in usual care, and the benefit was larger for those treated sooner. A meta-analysis of 10 trials found early intervention services did better than usual care on every outcome measured, including hospital admissions. Longer untreated psychosis goes with somewhat poorer outcomes years later; the link is small but consistent.', s: ['nimh', 'kane2016', 'correll2018', 'penttila2014'] },
+      law: null,
+      elv8: 'Do two things this week: find the nearest early-psychosis program, and start a dated list of what you have noticed. The list becomes your summary for the care team. If your family member will not go yet, you can still call the program and ask how families get started.',
+      related: ['family-programs', 'crisis', 'is-there-a-cure', 'doctor-wont-talk']
+    },
+    {
+      id: 'crisis', title: 'What do I do in a crisis?',
+      keywords: 'emergency danger suicide suicidal violence 911 988 police hospital crisis team safety plan',
+      lead: 'Danger now: call 911. Crisis without immediate danger: call or text 988. Plan ahead while things are calm.',
+      orgs: { text: 'NAMI says to get urgent help if your family member is a risk to themselves or others, or is not eating, drinking or keeping out of danger. The Treatment Advocacy Center suggests 988 when there is no immediate violence and 911 when there is violence or a weapon, and asking for responders trained in mental health crises. NAMI notes that mobile crisis teams may be available where you live. Mind suggests agreeing a plan together during a well period: early warning signs, triggers, and what help the person wants.', s: ['namiFaq286', 'tacFaq', 'namiFaq642', 'mind'] },
+      research: { text: 'The 988 Lifeline is free, confidential and open all day, every day, by call, text or chat, including for people worried about someone else. NIMH says to call 911 in life-threatening situations. Asking someone directly about suicide does not plant the idea: a review of the published studies found none showing an increase in suicidal thoughts from being asked. SAMHSA publishes a practical guide to psychiatric advance directives, which it presents as a tool for self-directed care.', s: ['lifeline988', 'nimh', 'dazzi2014', 'samhsaPad'] },
+      law: { text: 'Emergency evaluation and involuntary hospital care are governed by state law, and the first step differs by state. Learn your state’s process before you need it.', s: ['tacFaq'] },
+      elv8: 'Write the plan on one sheet and put it where everyone can find it: who calls whom, which hospital, what calms things down, what makes them worse. Build it with your family member if you can, so it is their plan too.',
+      related: ['refuses-medication', 'first-episode']
+    },
+    {
+      id: 'family-programs', title: 'Is there a class or program for families?',
+      keywords: 'family to family NAMI psychoeducation course training education support group therapy intervention',
+      lead: 'Yes, and family education is among the best-tested supports in psychosis care.',
+      orgs: { text: 'NAMI Family-to-Family is a 12-week course for relatives, taught by trained family members. Ask your local NAMI or the Family Caregiver HelpLine where the next one runs.', s: ['dixon2011', 'namiCaregiver'] },
+      research: { text: 'A network meta-analysis of 90 trials with more than 10,000 participants found that nearly every type of family intervention lowered relapse at 12 months compared with usual care, and that family education alone did at least as well as more complex models. The authors rated their confidence from moderate to very low depending on the comparison, and an earlier Cochrane review warned that weak trial methods may inflate the effects. A randomized study of NAMI Family-to-Family with 318 participants found gains in knowledge, coping and empowerment, though not in how heavy the burden felt. One caution about websites like this one: a trial of an online education and peer-support program for 407 carers found no advantage in wellbeing over a plain online information page.', s: ['rodolico2022', 'pharoah2010', 'dixon2011', 'sin2022'] },
+      law: null,
+      elv8: 'Sign up for a course with other people in it. Reading helps, but the evidence is strongest for programs with real contact, and we do not want this site to be a substitute for that. Use our pages to get ready, then go and sit in the room.',
+      related: ['first-episode', 'my-own-health', 'open-dialogue']
+    },
+    {
+      id: 'my-own-health', title: 'I am worn out. What about me?',
+      keywords: 'carer caregiver burden burnout stress tired exhausted self care boundaries support group guilt',
+      lead: 'Your strain is real, it is studied, and support for carers works. Looking after yourself is part of the care.',
+      orgs: { text: 'Rethink advises regular breaks, clear limits on what you can do, a visit to your own doctor, and a carers’ support group. The NAMI Family Caregiver HelpLine is staffed by caregivers.', s: ['rethink', 'namiCaregiver'] },
+      research: { text: 'A meta-analysis of 32 trials with 2,858 carers found that family education lowered carers’ sense of burden and negative experiences of caring. Effects on general wellbeing were unclear. A second review of 21 trials found that education and support groups improved carers’ experience and reduced distress, while rating most of that evidence as low quality.', s: ['sin2017', 'yesufu2015'] },
+      law: null,
+      elv8: 'Decide what you can keep doing for a year, not for a week, and say it out loud to the rest of the family. The family reflection has two questions on strain. If your answers sit at 4 or 5, treat that as a finding about the family that needs a next step, the same as any other.',
+      related: ['family-programs', 'talk']
+    },
+    {
+      id: 'open-dialogue', title: 'What is Open Dialogue, and does it work?',
+      keywords: 'open dialogue Finland network meetings alternative approach social network',
+      lead: 'It is a way of organizing care around meetings with the person and their family or network. The evidence is mixed.',
+      orgs: { text: 'We have not yet reviewed what family organizations say about Open Dialogue. That section will be added.', s: [] },
+      research: { text: 'A 2019 review of 23 studies judged the evidence low quality and said no strong conclusions could be drawn. The first large randomized trial, ODDESSI, reported in 2026 on 494 adults in crisis in England. Open Dialogue did not lengthen the time to relapse, which was the main outcome. It was linked with fewer hospital admissions and better self-rated recovery and satisfaction, with no significant safety concerns. The authors call for more study.', s: ['freeman2019', 'pilling2026'] },
+      law: null,
+      elv8: 'We like what Open Dialogue is reaching for, which is the family in the room from the first day. We will not oversell it. On the evidence so far it is a promising way to organize care, and it has not been shown to prevent relapse better than usual care.',
+      related: ['family-programs', 'is-there-a-cure']
+    },
+    {
+      id: 'is-there-a-cure', title: 'Is there a cure?',
+      keywords: 'cure cured recover recovery heal fix permanent treatment hope',
+      lead: 'No cure that works for everyone exists, and this site does not offer one. Treatments that help do exist, and earlier is better.',
+      orgs: { text: 'The family organization pages we read focus on support, treatment and planning ahead. None of them promises a cure.', s: ['mind', 'rethink'] },
+      research: { text: 'NIMH says that "early treatment often means better recovery". Early intervention services outperform usual care, maintenance medicine lowers relapse for people with schizophrenia, and family interventions lower it further. None of these is described by its authors as a cure.', s: ['nimh', 'correll2018', 'ceraso2020', 'rodolico2022', 'bighelli2021'] },
+      law: null,
+      elv8: 'We named this site after what people search for when they are desperate, and we answer that search honestly. We do think families who are informed and included can make things better today, and we believe in a future where psychosis is a smaller problem than it is now. This site is one step in that direction.',
+      related: ['first-episode', 'open-dialogue']
+    }
+  ];
+
+  var AREAS = [
+    { id: 'knowledge', name: 'What we know', next: 'Take a family education course such as NAMI Family-to-Family, and read the NIMH fact sheet together. In a randomized study the course improved knowledge and coping.', s: ['dixon2011', 'rodolico2022', 'nimh'] },
+    { id: 'communication', name: 'How we talk', next: 'Agree on one change in tone for the next two weeks, such as describing what you see without "you always". Family programs seem to reduce criticism at home, and a tense, critical home is linked with relapse.', s: ['butzlaff1998', 'pharoah2010', 'namiFaq642'] },
+    { id: 'strain', name: 'How worn out we are', next: 'Call the NAMI Family Caregiver HelpLine or join a carers’ group, and share out the load. Support and education for carers reduce the sense of burden.', s: ['sin2017', 'yesufu2015', 'namiCaregiver'] },
+    { id: 'support', name: 'Who is helping us', next: 'Send the care team your one-page summary; they are allowed to listen. If care has not started, look up an early-psychosis program.', s: ['hhs2095', 'samhsaEsmi', 'eassom2014'] }
+  ];
+
+  var ITEMS = [
+    { id: 'k1', area: 'knowledge', title: 'How well we understand what psychosis is', blocks: ['We could explain it clearly to a relative.', 'We know the basics and where to look things up.', 'We know some of it, with gaps.', 'We mostly guess.', 'We do not know where to start.'] },
+    { id: 'k2', area: 'knowledge', title: 'Knowing what to do if things get worse', blocks: ['We have a written plan and everyone knows it.', 'We have talked it through together.', 'We know which numbers to call.', 'We would make it up on the day.', 'We have no idea what we would do.'] },
+    { id: 'c1', area: 'communication', title: 'How conversations about the hard subject go', blocks: ['Calm. Both sides come away feeling heard.', 'Usually calm, with the odd rough patch.', 'Mixed. Some go fine, some go badly.', 'They often end in an argument or silence.', 'We cannot raise the subject at all.'] },
+    { id: 'c2', area: 'communication', title: 'Criticism and blame at home', blocks: ['We describe what we see, without blame.', 'Mostly without blame.', 'Criticism slips out when we are tired.', 'There is criticism most days.', 'Blame and raised voices are normal for us.'] },
+    { id: 's1', area: 'strain', title: 'How worn out we are', blocks: ['Rested and coping well.', 'Tired at times, and we recover.', 'Tired most weeks.', 'Worn down. Sleep, work or health are slipping.', 'Running on empty.'] },
+    { id: 's2', area: 'strain', title: 'Room for our own lives', blocks: ['Each of us still has friends, work and rest.', 'Mostly, with some things on hold.', 'We have cut back a fair amount.', 'Most of our own lives are on hold.', 'This is all we do.'] },
+    { id: 'p1', area: 'support', title: 'Working with the care team', blocks: ['The care team knows us and hears from us.', 'We have spoken with them more than once.', 'We have a name and a number, and little contact.', 'We have tried and not got through.', 'No professional is involved, or we know of none.'] },
+    { id: 'p2', area: 'support', title: 'Pulling together as a family', blocks: ['We share the load and agree on the approach.', 'We mostly agree and help each other.', 'We agree on some things and not on others.', 'One person carries most of it.', 'We pull in opposite directions.'] }
+  ];
+
+  var BELIEFS = [
+    { h: 'There is no silver bullet', p: 'No single cure exists for everyone’s psychosis. We say so first, everywhere.' },
+    { h: 'Family belongs in care', p: 'Families hold knowledge the care team needs, and they are often left out. We build tools that bring them in.' },
+    { h: 'Look at the whole family, not one person', p: 'Anyone who raises a concern about someone else answers the same questions about themselves and the family.' },
+    { h: 'Three views beat one', p: 'The person’s own view, the family’s view and the professional’s view each catch things the others miss. Good care puts them side by side.' },
+    { h: 'Nobody is one snapshot', p: 'People move over time. A hard month is a point on a path, and we describe it that way.' },
+    { h: 'Different is not the same as unwell', p: 'Some people who see the world differently are right. We give everyone a fair hearing.' },
+    { h: 'Professionals, with humility', p: 'This field is still learning. We respect the people working in it and we think the fuller picture helps them do their best work.' },
+    { h: 'Show the sources', p: 'We keep what organizations say, what research says, what the law says and what we think apart, each with links and dates.' },
+    { h: 'Free, with no ads', p: 'Help for families should not depend on money or attention. This site is free and carries no advertising.' }
+  ];
+
+  var EVIDENCE = [
+    { f: 'Nearly all family intervention models reduced relapse at 12 months versus usual care (90 trials, 10,340 participants).', s: 'rodolico2022', c: 'Confidence in estimates ranged from moderate to very low.' },
+    { f: 'Family intervention may reduce relapse and hospital admission.', s: 'pharoah2010', c: 'Authors warn effects may be overestimated because of poor trial methods.' },
+    { f: 'Comprehensive first-episode care improved quality of life more than community care; larger effect with shorter untreated psychosis.', s: 'kane2016', c: 'Hospitalisation rates did not differ between groups.' },
+    { f: 'Early intervention services beat treatment as usual on all 13 pooled outcomes (10 trials, 2,176 patients).', s: 'correll2018', c: 'Trials ran 9 to 24 months.' },
+    { f: 'Expressed emotion in the family predicts relapse (27 studies).', s: 'butzlaff1998', c: 'Prediction, not proof of cause. Published in 1998.' },
+    { f: 'Family education lowered carers’ perceived burden (32 trials, 2,858 carers).', s: 'sin2017', c: 'Wellbeing effect unclear; little long-term data.' },
+    { f: 'An online education and peer-support program for carers did not beat a passive information page on wellbeing (407 carers).', s: 'sin2022', c: 'This applies to sites like ours. We are a starting point, not a program.' },
+    { f: 'Open Dialogue did not change time to relapse; fewer admissions and better self-rated recovery (494 adults).', s: 'pilling2026', c: 'Secondary outcomes; authors call for further study.' }
+  ];
+
+  var EXAMPLE = {
+    members: [ { id: 'm1', name: 'Dana' }, { id: 'm2', name: 'Sam' }, { id: 'm3', name: 'Riley' } ],
+    responses: [
+      { member: 'm1', item: 'k1', value: 3, confidence: 'high' }, { member: 'm1', item: 'k2', value: 4, confidence: 'high' },
+      { member: 'm1', item: 'c1', value: 4, confidence: 'high' }, { member: 'm1', item: 'c2', value: 2, confidence: 'high' },
+      { member: 'm1', item: 's1', value: 5, confidence: 'high' }, { member: 'm1', item: 's2', value: 4, confidence: 'high' },
+      { member: 'm1', item: 'p1', value: 4, confidence: 'high' }, { member: 'm1', item: 'p2', value: 4, confidence: 'low' },
+      { member: 'm2', item: 'k1', value: 4, confidence: 'low' }, { member: 'm2', item: 'k2', value: 4, confidence: 'high' },
+      { member: 'm2', item: 'c1', value: 4, confidence: 'high' }, { member: 'm2', item: 'c2', value: 4, confidence: 'high' },
+      { member: 'm2', item: 's1', value: 3, confidence: 'high' }, { member: 'm2', item: 's2', value: 2, confidence: 'high' },
+      { member: 'm2', item: 'p1', value: 4, confidence: 'low' }, { member: 'm2', item: 'p2', value: 2, confidence: 'high' },
+      { member: 'm3', item: 'k1', value: 2, confidence: 'high' }, { member: 'm3', item: 'k2', value: 5, confidence: 'low' },
+      { member: 'm3', item: 'c1', value: 3, confidence: 'low' }, { member: 'm3', item: 'c2', value: 3, confidence: 'low' },
+      { member: 'm3', item: 's1', value: 2, confidence: 'high' }, { member: 'm3', item: 's2', value: 2, confidence: 'high' }
+    ],
+    doc: {
+      about: 'J.', from: 'Dana (parent) and Sam (brother)', self: 'no', knows: 'no',
+      noticed: 'Since early September J. has slept 3 to 4 hours a night.\nStopped going to classes around 20 September.\nOn 4 and 11 October told us the neighbors are recording him.\nEating one meal a day for about two weeks.',
+      worry: 'He has stopped answering his friends and has not left the house in ten days.',
+      well: 'He still walks the dog every evening and talks with Sam about music.',
+      own: '', meds: 'None that we know of.',
+      ask: 'How can we take part in his care?\nWhat should we do if he stops eating?\nIs there an early psychosis program near us?',
+      reach: 'Dana, by phone in the evenings (number given at the appointment)', reflect: true
+    },
+    note: {
+      to: 'J.', from: 'Mom and Sam',
+      love: 'You notice things nobody else does, and you are the one the dog waits for.',
+      seen: 'You have been sleeping very little and you seem on edge. We miss you at dinner.',
+      change: 'We will stop arguing with you about the neighbors. We will listen first.',
+      ask: 'Come with us to one appointment. You choose the day, and you can leave whenever you want.',
+      link: true
+    },
+    posts: [
+      { name: 'Marguerite', text: 'Three months in. The thing that changed our house was agreeing that nobody debates the voices any more. We just ask how he is holding up.', example: true },
+      { name: 'Tomas', text: 'Sent the one-page summary through the patient portal. Nobody replied, but at the next visit the doctor had clearly read it.', example: true },
+      { name: 'Priya', text: 'Reminder to myself and anyone reading: I booked my own doctor visit this week. First one in two years.', example: true }
+    ]
+  };
+
+  root.ACFP_DATA = { CHECKED: CHECKED, SRC: SRC, DO: DO, DONT: DONT, QUESTIONS: QUESTIONS, AREAS: AREAS, ITEMS: ITEMS, BELIEFS: BELIEFS, EVIDENCE: EVIDENCE, EXAMPLE: EXAMPLE };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="logic">
+(function (root) {
+  'use strict';
+
+  function snapToBlock(pct) {
+    var n = Number(pct);
+    if (!isFinite(n)) return 3;
+    if (n < 0) n = 0;
+    if (n > 100) n = 100;
+    var b = Math.floor(n / 20) + 1;
+    return b > 5 ? 5 : b;
+  }
+
+  function validValue(v) { return v === 1 || v === 2 || v === 3 || v === 4 || v === 5; }
+
+  function median(nums) {
+    if (!nums.length) return null;
+    var a = nums.slice().sort(function (x, y) { return x - y; });
+    var mid = Math.floor(a.length / 2);
+    return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2;
+  }
+
+  /* One answer per member per item: the latest one wins. */
+  function latestAnswers(responses) {
+    var map = {};
+    (responses || []).forEach(function (r) {
+      if (!r || !validValue(r.value)) return;
+      if (r.confidence !== 'high' && r.confidence !== 'low') return;
+      map[r.member + '|' + r.item] = r;
+    });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+
+  function summarizeItem(itemId, responses, opts) {
+    var highOnly = !!(opts && opts.highOnly);
+    var all = latestAnswers(responses).filter(function (r) { return r.item === itemId; });
+    var used = highOnly ? all.filter(function (r) { return r.confidence === 'high'; }) : all;
+    var values = used.map(function (r) { return r.value; });
+    return {
+      item: itemId,
+      n: used.length,
+      nHigh: used.filter(function (r) { return r.confidence === 'high'; }).length,
+      nLow: used.filter(function (r) { return r.confidence === 'low'; }).length,
+      nHidden: all.length - used.length,
+      answers: used.map(function (r) { return { member: r.member, value: r.value, confidence: r.confidence }; }),
+      median: median(values),
+      min: values.length ? Math.min.apply(null, values) : null,
+      max: values.length ? Math.max.apply(null, values) : null,
+      spread: values.length ? Math.max.apply(null, values) - Math.min.apply(null, values) : null
+    };
+  }
+
+  /* Flags describe patterns in the family's own answers. They never say who is right. */
+  function flagsForItem(summary, memberCount, nameOf) {
+    var flags = [];
+    var name = nameOf || function (id) { return id; };
+    if (summary.n === 0) {
+      flags.push({ type: 'empty', text: summary.nHidden ? 'No high-confidence answers here yet. Switch to all answers to see the low-confidence ones.' : 'Nobody has answered this yet.' });
+      return flags;
+    }
+    if (summary.n === 1 && memberCount > 1) {
+      flags.push({ type: 'single-view', text: 'Only ' + name(summary.answers[0].member) + ' has answered this so far. One view is a start, and the picture needs the others.' });
+    }
+    if (summary.n >= 2 && summary.spread >= 2) {
+      var lo = summary.answers.filter(function (a) { return a.value === summary.min; })[0];
+      var hi = summary.answers.filter(function (a) { return a.value === summary.max; })[0];
+      flags.push({ type: 'differ', text: 'You see this differently. ' + name(lo.member) + ' chose ' + lo.value + ' and ' + name(hi.member) + ' chose ' + hi.value + '. Neither answer is wrong. Ask each other what you have each seen.' });
+    }
+    if (summary.n >= 2 && summary.min >= 4) {
+      flags.push({ type: 'shared-strain', text: 'Everyone who answered chose 4 or 5. You agree this is hard right now, which makes it a good place to act first.' });
+    }
+    if (summary.n >= 2 && summary.max <= 2) {
+      flags.push({ type: 'shared-strength', text: 'Everyone who answered chose 1 or 2. This is a strength you can lean on.' });
+    }
+    if (summary.nLow > summary.nHigh) {
+      flags.push({ type: 'low-confidence', text: 'Most answers here were low confidence. You may not have enough to go on yet. That is worth knowing too.' });
+    }
+    return flags;
+  }
+
+  function areaSummaries(areas, items, responses, opts) {
+    return areas.map(function (area) {
+      var its = items.filter(function (i) { return i.area === area.id; });
+      var sums = its.map(function (i) { return summarizeItem(i.id, responses, opts); });
+      var meds = sums.map(function (s) { return s.median; }).filter(function (m) { return m !== null; });
+      var avg = meds.length ? meds.reduce(function (a, b) { return a + b; }, 0) / meds.length : null;
+      return { area: area.id, name: area.name, items: sums, level: avg, answered: meds.length, total: its.length };
+    });
+  }
+
+  /* Areas where the family places itself at 3.5 or higher come first: that is where a next step helps most. */
+  function prioritizeAreas(summaries) {
+    return summaries
+      .filter(function (s) { return s.level !== null; })
+      .slice()
+      .sort(function (a, b) { return b.level - a.level; })
+      .map(function (s) { return { area: s.area, name: s.name, level: s.level, priority: s.level >= 3.5 ? 'act-first' : (s.level <= 2 ? 'strength' : 'steady') }; });
+  }
+
+  function completion(memberId, items, responses) {
+    var mine = latestAnswers(responses).filter(function (r) { return r.member === memberId; });
+    var done = items.filter(function (i) { return mine.some(function (r) { return r.item === i.id; }); }).length;
+    return { done: done, total: items.length, complete: done === items.length };
+  }
+
+  function levelWord(level) {
+    if (level === null || level === undefined) return 'not answered yet';
+    if (level <= 2) return 'a strength';
+    if (level < 3.5) return 'about the middle';
+    return 'hard right now';
+  }
+
+  function normalize(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  function searchQuestions(query, questions) {
+    var q = normalize(query);
+    if (!q) return questions.slice();
+    var words = q.split(' ').filter(function (w) { return w.length > 1; });
+    if (!words.length) return questions.slice();
+    var scored = [];
+    questions.forEach(function (item, idx) {
+      var title = normalize(item.title), keys = normalize(item.keywords), lead = normalize(item.lead);
+      var score = 0, hits = 0;
+      words.forEach(function (w) {
+        var hit = false;
+        if (title.indexOf(w) !== -1) { score += 3; hit = true; }
+        if (keys.indexOf(w) !== -1) { score += 2; hit = true; }
+        if (lead.indexOf(w) !== -1) { score += 1; hit = true; }
+        if (hit) hits += 1;
+      });
+      if (hits > 0) scored.push({ item: item, score: score + hits * 2, idx: idx });
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+    return scored.map(function (s) { return s.item; });
+  }
+
+  /* The question web is symmetric: if A links to B, B shows A. */
+  function relatedTo(id, questions) {
+    var me = questions.filter(function (q) { return q.id === id; })[0];
+    if (!me) return [];
+    var ids = (me.related || []).slice();
+    questions.forEach(function (q) {
+      if (q.id !== id && (q.related || []).indexOf(id) !== -1 && ids.indexOf(q.id) === -1) ids.push(q.id);
+    });
+    return ids.map(function (rid) { return questions.filter(function (q) { return q.id === rid; })[0]; }).filter(Boolean);
+  }
+
+  function clean(s) { return String(s === undefined || s === null ? '' : s).replace(/\r/g, '').trim(); }
+  function section(title, body) { var b = clean(body); return b ? title + '\n' + b + '\n' : ''; }
+
+  function reflectionLines(areas, items, responses, opts) {
+    var sums = areaSummaries(areas, items, responses, opts);
+    var lines = [];
+    sums.forEach(function (s) {
+      if (s.level === null) return;
+      var line = '- ' + s.name + ': ' + levelWord(s.level) + ' (family middle ' + (Math.round(s.level * 10) / 10) + ' on a 1 to 5 scale, 1 = strong, 5 = struggling)';
+      var differ = s.items.filter(function (i) { return i.n >= 2 && i.spread >= 2; }).length;
+      if (differ) line += '; relatives differ on ' + differ + ' of ' + s.total + ' questions';
+      lines.push(line);
+    });
+    return lines;
+  }
+
+  function buildDoctorPacket(d, ctx) {
+    d = d || {}; ctx = ctx || {};
+    var out = [];
+    out.push('FAMILY SUMMARY FOR THE CARE TEAM');
+    out.push('Written by family members. Unverified family report. Not a clinical assessment and not a diagnosis.');
+    if (ctx.date) out.push('Date: ' + ctx.date);
+    if (clean(d.about)) out.push('About: ' + clean(d.about));
+    if (clean(d.from)) out.push('Prepared by: ' + clean(d.from));
+    out.push('');
+    out.push(d.self === 'yes'
+      ? 'This summary includes the person’s own view, in their own words, with their agreement.'
+      : 'This summary is from family members only. The person has not added their own view. A fuller picture would include it.');
+    out.push(d.knows === 'yes'
+      ? 'The person knows we are sharing this with you.'
+      : 'The person does not yet know we are sharing this with you.');
+    out.push('');
+    var parts = [];
+    parts.push(section('WHAT WE HAVE NOTICED', d.noticed));
+    parts.push(section('WHAT WORRIES US MOST', d.worry));
+    parts.push(section('WHAT IS GOING WELL', d.well));
+    if (d.self === 'yes') parts.push(section('IN THEIR OWN WORDS', d.own));
+    parts.push(section('MEDICINES AS WE UNDERSTAND THEM (please correct us)', d.meds));
+    if (d.reflect && ctx.reflection && ctx.reflection.length) {
+      parts.push(section('HOW OUR FAMILY IS DOING (our own reflection, not a validated measure)', ctx.reflection.join('\n')));
+    }
+    parts.push(section('OUR QUESTIONS FOR YOU', d.ask));
+    parts.push(section('HOW TO REACH US', d.reach));
+    parts = parts.filter(function (x) { return x; });
+    out.push(parts.length ? parts.join('\n').trim() : '(Nothing has been filled in yet.)');
+    out.push('');
+    out.push('We understand you may listen to us without being able to share information back. We are grateful that you read this.');
+    return out.join('\n');
+  }
+
+  function buildFamilyNote(n) {
+    n = n || {};
+    var out = [];
+    out.push(clean(n.to) ? clean(n.to) + ',' : 'Hello,');
+    out.push('');
+    if (clean(n.love)) { out.push(clean(n.love)); out.push(''); }
+    if (clean(n.seen)) { out.push('What we have noticed: ' + clean(n.seen)); out.push(''); }
+    if (clean(n.change)) { out.push('What we will do differently: ' + clean(n.change)); out.push(''); }
+    if (clean(n.ask)) { out.push('What we are asking: ' + clean(n.ask)); out.push(''); }
+    if (n.link) { out.push('We answered some questions about ourselves as a family before writing this. There is a page written for you, with room to tell us where we have it wrong. We would like to hear it.'); out.push(''); }
+    out.push('With love,');
+    out.push(clean(n.from) || 'Your family');
+    return out.join('\n');
+  }
+
+  function buildNoteBack(s) {
+    s = s || {};
+    var out = [];
+    out.push('To my family,');
+    out.push('');
+    out.push('You asked me to look at a page. I did. Here is my side, in my own words.');
+    out.push('');
+    if (clean(s.text)) { out.push(clean(s.text)); out.push(''); }
+    else { out.push('(I have not written anything yet.)'); out.push(''); }
+    if (clean(s.ask)) { out.push('One thing I want you to do differently: ' + clean(s.ask)); out.push(''); }
+    out.push('Please read this the way you would want your own words read.');
+    if (clean(s.name)) { out.push(''); out.push(clean(s.name)); }
+    return out.join('\n');
+  }
+
+  root.ACFP = {
+    snapToBlock: snapToBlock, median: median, latestAnswers: latestAnswers, summarizeItem: summarizeItem,
+    flagsForItem: flagsForItem, areaSummaries: areaSummaries, prioritizeAreas: prioritizeAreas, completion: completion,
+    levelWord: levelWord, searchQuestions: searchQuestions, relatedTo: relatedTo, reflectionLines: reflectionLines,
+    buildDoctorPacket: buildDoctorPacket, buildFamilyNote: buildFamilyNote, buildNoteBack: buildNoteBack
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="ui">
+(function () {
+  'use strict';
+  var D = window.ACFP_DATA, L = window.ACFP;
+  var KEY = 'acfp-preview-v1';
+  var ROUTES = ['home', 'family', 'questions', 'reflection', 'packets', 'community', 'for-you', 'clinicians', 'model', 'concerns', 'sources'];
+  var $ = function (id) { return document.getElementById(id); };
+  var drafts = {};
+  var curveSeq = 0;
+
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function seed() {
+    var e = clone(D.EXAMPLE);
+    return {
+      example: true, docExample: true, members: e.members, responses: e.responses, current: e.members[0].id, view: 'all',
+      doc: e.doc, note: e.note, say: { name: '', text: '', ask: '', who: '' }, posts: e.posts, feedback: '', q: D.QUESTIONS[0].id
+    };
+  }
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.members) || !Array.isArray(s.responses) || !s.doc || !s.note) return null;
+      var base = seed();
+      Object.keys(base).forEach(function (k) { if (s[k] === undefined) s[k] = base[k]; });
+      return s;
+    } catch (_) { return null; }
+  }
+  var saveTimer = null;
+  function save() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { /* storage unavailable: the page still works for this visit */ }
+    }, 150);
+  }
+  var state = load() || seed();
+
+  function memberName(id) {
+    var m = state.members.filter(function (x) { return x.id === id; })[0];
+    return m ? m.name : 'Someone';
+  }
+  function say(el, text, isErr) {
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('err', !!isErr);
+  }
+
+  /* ---------- sources ---------- */
+  function refsHtml(ids) {
+    var list = (ids || []).filter(function (id) { return D.SRC[id]; });
+    if (!list.length) return '';
+    return 'Sources: ' + list.map(function (id) {
+      return '<a href="' + esc(D.SRC[id].url) + '" target="_blank" rel="noopener">' + esc(D.SRC[id].short) + '</a>';
+    }).join(', ') + '. Checked ' + esc(D.CHECKED) + '.';
+  }
+  function fillStatic() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-checked]'), function (el) { el.textContent = D.CHECKED; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-refs]'), function (el) { el.innerHTML = refsHtml(el.getAttribute('data-refs').split(',')); });
+    function li(x) { return '<li>' + esc(x.t) + '</li>'; }
+    $('do-list').innerHTML = D.DO.map(li).join('');
+    $('dont-list').innerHTML = D.DONT.map(li).join('');
+    var used = [];
+    D.DO.concat(D.DONT).forEach(function (x) { x.s.forEach(function (id) { if (used.indexOf(id) === -1) used.push(id); }); });
+    $('do-refs').innerHTML = refsHtml(used);
+    $('beliefs').innerHTML = D.BELIEFS.map(function (b, i) {
+      return '<li class="card door" data-n="' + (i < 9 ? '0' : '') + (i + 1) + '"><h3>' + esc(b.h) + '</h3><p>' + esc(b.p) + '</p></li>';
+    }).join('');
+    $('evidence-rows').innerHTML = D.EVIDENCE.map(function (e) {
+      var src = D.SRC[e.s];
+      return '<tr><td>' + esc(e.f) + '</td><td><a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.short) + '</a></td><td>' + esc(e.c) + '</td></tr>';
+    }).join('');
+    var groups = [['paper', 'Research papers'], ['official', 'Government and official sources'], ['org', 'Family and advocacy organizations']];
+    $('source-list').innerHTML = groups.map(function (g) {
+      var rows = Object.keys(D.SRC).filter(function (id) { return D.SRC[id].kind === g[0]; }).map(function (id) {
+        var s = D.SRC[id];
+        return '<li>' + esc(s.cite) + ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener">Open the source</a></li>';
+      }).join('');
+      return '<div class="card"><h2>' + g[1] + '</h2><ul style="max-width:none">' + rows + '</ul></div>';
+    }).join('');
+  }
+
+  /* ---------- copy ---------- */
+  function copyText(text, statusEl, fallbackEl) {
+    function fail() {
+      if (fallbackEl && fallbackEl.select) { fallbackEl.focus(); fallbackEl.select(); say(statusEl, 'Copying is blocked here. The text is selected: press Ctrl+C or Cmd+C.', true); }
+      else say(statusEl, 'Copying is blocked here. Select the text and copy it by hand.', true);
+    }
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { fail(); return; }
+      navigator.clipboard.writeText(text).then(function () { say(statusEl, 'Copied.'); }, fail);
+    } catch (_) { fail(); }
+  }
+
+  /* ---------- routing and menu ---------- */
+  var narrow = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
+  var menuOpen = false;
+  function syncMenu() {
+    var nav = $('main-nav'), btn = $('menu-btn');
+    nav.hidden = narrow.matches && !menuOpen;
+    btn.setAttribute('aria-expanded', String(menuOpen));
+    btn.textContent = menuOpen ? 'Close menu' : 'Open menu';
+  }
+  function parseHash() {
+    var h = (window.location.hash || '').replace(/^#/, '');
+    if (h.indexOf('q-') === 0) {
+      var qid = h.slice(2);
+      if (D.QUESTIONS.some(function (q) { return q.id === qid; })) return { route: 'questions', q: qid };
+    }
+    return { route: ROUTES.indexOf(h) !== -1 ? h : 'home' };
+  }
+  var firstRoute = true;
+  function applyRoute() {
+    var r = parseHash();
+    Array.prototype.forEach.call(document.querySelectorAll('section[data-route]'), function (sec) { sec.hidden = sec.getAttribute('data-route') !== r.route; });
+    Array.prototype.forEach.call(document.querySelectorAll('nav.main a'), function (a) {
+      if (a.getAttribute('data-nav') === r.route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    menuOpen = false; syncMenu();
+    if (r.route === 'questions') { if (r.q) state.q = r.q; renderQuestions(); }
+    if (r.route === 'reflection') { renderMembers(); renderItems(); renderReport(); }
+    if (r.route === 'packets') renderPackets();
+    if (!firstRoute) {
+      try { window.scrollTo(0, 0); } catch (_) {}
+      var h1 = document.querySelector('section[data-route="' + r.route + '"] h1');
+      if (h1) { h1.setAttribute('tabindex', '-1'); try { h1.focus({ preventScroll: true }); } catch (_) {} }
+    }
+    firstRoute = false;
+  }
+
+  /* ---------- questions ---------- */
+  function renderQuestions() {
+    var query = $('q-search').value;
+    var list = L.searchQuestions(query, D.QUESTIONS);
+    $('q-count').textContent = query.trim()
+      ? (list.length ? list.length + ' of ' + D.QUESTIONS.length + ' questions match.' : 'No question matches those words. Try a simpler word, such as "medicine" or "doctor".')
+      : D.QUESTIONS.length + ' questions.';
+    $('q-list').innerHTML = list.map(function (q) {
+      return '<li><button type="button" data-q="' + esc(q.id) + '"' + (q.id === state.q ? ' aria-current="true"' : '') + '>' + esc(q.title) + '</button></li>';
+    }).join('');
+    renderAnswer();
+  }
+  function viewBlock(cls, heading, tag, body, refs) {
+    return '<div class="view ' + cls + '"><h4>' + heading + (tag ? ' <span class="tag">' + tag + '</span>' : '') + '</h4><p>' + body + '</p>' + (refs ? '<p class="refs">' + refs + '</p>' : '') + '</div>';
+  }
+  function renderAnswer() {
+    var q = D.QUESTIONS.filter(function (x) { return x.id === state.q; })[0] || D.QUESTIONS[0];
+    var rel = L.relatedTo(q.id, D.QUESTIONS);
+    var half = Math.ceil(rel.length / 2);
+    function node(r) { return '<button type="button" class="node" data-q="' + esc(r.id) + '">' + esc(r.title) + '</button>'; }
+    var html = '<p class="kicker">Question</p><h2 id="q-title" tabindex="-1">' + esc(q.title) + '</h2><p><b>' + esc(q.lead) + '</b></p>';
+    html += viewBlock('', 'What family organizations say', 'not medical advice', esc(q.orgs.text), refsHtml(q.orgs.s));
+    html += viewBlock('', 'What research and official medical sources say', '', esc(q.research.text), refsHtml(q.research.s));
+    if (q.law) html += viewBlock('', 'What the law says', 'United States', esc(q.law.text), refsHtml(q.law.s));
+    html += viewBlock('view-elv8', 'elevating team analysis', 'our opinion', esc(q.elv8), 'This part is our view, based on <a href="#model">what we believe</a>. It is not medical or legal advice.');
+    html += '<div class="stack"><h4>Connected questions</h4><div class="web" id="web"><svg aria-hidden="true"></svg>' +
+      rel.slice(0, half).map(node).join('') + '<div class="node node-center">' + esc(q.title) + '</div>' + rel.slice(half).map(node).join('') + '</div></div>';
+    html += '<div class="note note-danger"><p><b>If someone is in danger, call 911. In a crisis, call or text 988.</b></p></div>';
+    $('q-answer').innerHTML = html;
+    drawWeb();
+  }
+  function drawWeb() {
+    var web = $('web');
+    if (!web) return;
+    var svg = web.querySelector('svg'), box = web.getBoundingClientRect();
+    if (!box.width) return;
+    var c = web.querySelector('.node-center').getBoundingClientRect();
+    var cx = c.left + c.width / 2 - box.left, cy = c.top + c.height / 2 - box.top;
+    var lines = '';
+    Array.prototype.forEach.call(web.querySelectorAll('button.node'), function (n) {
+      var b = n.getBoundingClientRect();
+      lines += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (b.left + b.width / 2 - box.left).toFixed(1) + '" y2="' + (b.top + b.height / 2 - box.top).toFixed(1) + '"/>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    svg.innerHTML = lines;
+  }
+  function selectQuestion(id, focus) {
+    state.q = id; save();
+    renderQuestions();
+    if (focus) { var t = $('q-title'); if (t) { try { t.focus(); } catch (_) {} } }
+  }
+
+  /* ---------- bell curve ---------- */
+  var CURVE_PATH = (function () {
+    var pts = [];
+    for (var x = 0; x <= 500; x += 10) pts.push(x + ',' + (140 - 120 * Math.exp(-Math.pow(x - 250, 2) / (2 * 85 * 85))).toFixed(1));
+    return { line: 'M' + pts.join(' L'), area: 'M0,140 L' + pts.join(' L') + ' L500,140 Z' };
+  })();
+  function curveSvg(opts) {
+    var id = 'clip' + (++curveSeq), sel = opts.selected || 0, s = '';
+    s += '<svg class="curve" viewBox="0 0 500 190" role="img" aria-label="' + esc(opts.label) + '">';
+    s += '<defs><clipPath id="' + id + '"><path d="' + CURVE_PATH.area + '"/></clipPath></defs>';
+    for (var b = 1; b <= 5; b++) s += '<rect class="band' + (b === sel ? ' band-on' : '') + '" data-band="' + b + '" x="' + ((b - 1) * 100) + '" y="0" width="100" height="140" clip-path="url(#' + id + ')"/>';
+    for (var t = 1; t <= 4; t++) s += '<line class="tick" x1="' + (t * 100) + '" y1="18" x2="' + (t * 100) + '" y2="140"/>';
+    s += '<path class="outline" d="' + CURVE_PATH.line + '"/><line class="base" x1="0" y1="140" x2="500" y2="140"/>';
+    for (var n = 1; n <= 5; n++) s += '<text x="' + (n * 100 - 50) + '" y="162">' + n + '</text>';
+    s += '<text class="cap" x="50" y="182">strong</text><text class="cap" x="250" y="182">about the middle</text><text class="cap" x="450" y="182">struggling</text>';
+    var stack = {};
+    (opts.dots || []).forEach(function (d) {
+      var k = stack[d.value] = (stack[d.value] || 0) + 1;
+      var col = (k - 1) % 3, row = Math.floor((k - 1) / 3);
+      var cx = d.value * 100 - 50 + (col - 1) * 27, cy = 124 - row * 27;
+      var low = d.confidence === 'low';
+      s += '<circle class="' + (low ? 'dot-low' : 'dot-high') + '" cx="' + cx + '" cy="' + cy + '" r="11.5"/>';
+      s += '<text class="dot-label' + (low ? ' dot-label-low' : '') + '" x="' + cx + '" y="' + (cy + 4) + '">' + esc((d.name || '?').charAt(0).toUpperCase()) + '</text>';
+    });
+    return s + '</svg>';
+  }
+
+  /* ---------- reflection: members and items ---------- */
+  function renderMembers() {
+    $('example-banner').hidden = !state.example;
+    var sel = $('member-select');
+    sel.innerHTML = state.members.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === state.current ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('');
+    if (!state.members.length) {
+      sel.innerHTML = '<option value="">Add a family member first</option>';
+      $('member-progress').textContent = 'Nobody is in the family list yet. Add the first person on the right.';
+      return;
+    }
+    var c = L.completion(state.current, D.ITEMS, state.responses);
+    $('member-progress').textContent = memberName(state.current) + ' has answered ' + c.done + ' of ' + c.total + ' questions.' + (c.complete ? ' All done. Another family member can take a turn.' : '');
+  }
+  function savedAnswer(itemId) {
+    return L.latestAnswers(state.responses).filter(function (r) { return r.member === state.current && r.item === itemId; })[0] || null;
+  }
+  function draftValue(itemId) {
+    var k = state.current + '|' + itemId;
+    if (drafts[k]) return drafts[k];
+    var sv = savedAnswer(itemId);
+    return sv ? sv.value : 3;
+  }
+  function areaName(id) { return D.AREAS.filter(function (a) { return a.id === id; })[0].name; }
+  function itemInner(item) {
+    var v = draftValue(item.id), sv = savedAnswer(item.id);
+    return '<div><div data-curve>' + curveSvg({ selected: v, label: 'Bell curve with five blocks. Block ' + v + ' is selected.' }) + '</div></div>' +
+      '<div class="stack">' +
+      '<div class="field"><label for="r-' + item.id + '">Slide to the block that fits</label>' +
+      '<input type="range" id="r-' + item.id + '" min="1" max="5" step="1" value="' + v + '" aria-describedby="m-' + item.id + '"></div>' +
+      '<div class="ends"><span>1: ' + esc(item.blocks[0]) + '</span><span>5: ' + esc(item.blocks[4]) + '</span></div>' +
+      '<p class="meaning" id="m-' + item.id + '"><b>' + v + '.</b> ' + esc(item.blocks[v - 1]) + '</p>' +
+      '<div class="row"><button type="button" class="btn-primary" data-save="high">Save with high confidence</button><button type="button" data-save="low">Save with low confidence</button></div>' +
+      '<p class="status" role="status" data-saved>' + (sv ? 'Saved: ' + sv.value + ', ' + sv.confidence + ' confidence.' : '') + '</p></div>';
+  }
+  function renderItems() {
+    if (!state.members.length) { $('items').innerHTML = ''; return; }
+    $('items').innerHTML = D.ITEMS.map(function (item, i) {
+      return '<div class="card" data-item="' + item.id + '"><div class="row"><span class="tag">' + esc(areaName(item.area)) + '</span><span class="small">Question ' + (i + 1) + ' of ' + D.ITEMS.length + ', answered by ' + esc(memberName(state.current)) + '</span></div>' +
+        '<h3>' + esc(item.title) + '</h3><div class="item">' + itemInner(item) + '</div></div>';
+    }).join('');
+  }
+  function updateDraft(card, value) {
+    var id = card.getAttribute('data-item');
+    var item = D.ITEMS.filter(function (i) { return i.id === id; })[0];
+    drafts[state.current + '|' + id] = value;
+    card.querySelector('[data-curve]').innerHTML = curveSvg({ selected: value, label: 'Bell curve with five blocks. Block ' + value + ' is selected.' });
+    card.querySelector('.meaning').innerHTML = '<b>' + value + '.</b> ' + esc(item.blocks[value - 1]);
+    var range = card.querySelector('input[type=range]');
+    if (Number(range.value) !== value) range.value = String(value);
+  }
+  function saveAnswer(card, confidence) {
+    var id = card.getAttribute('data-item');
+    var value = Number(card.querySelector('input[type=range]').value);
+    state.responses = state.responses.filter(function (r) { return !(r.member === state.current && r.item === id); });
+    state.responses.push({ member: state.current, item: id, value: value, confidence: confidence });
+    save();
+    say(card.querySelector('[data-saved]'), 'Saved: ' + value + ', ' + confidence + ' confidence.');
+    renderMembers(); renderReport();
+  }
+
+  /* ---------- reflection: report ---------- */
+  function renderReport() {
+    var highOnly = state.view === 'high';
+    $('view-all').checked = !highOnly; $('view-high').checked = highOnly;
+    if (!state.members.length) { $('report').innerHTML = '<div class="card"><p>The report appears here once someone has answered.</p></div>'; return; }
+    var sums = L.areaSummaries(D.AREAS, D.ITEMS, state.responses, { highOnly: highOnly });
+    var order = L.prioritizeAreas(sums);
+    var ranked = order.map(function (o) { return sums.filter(function (s) { return s.area === o.area; })[0]; })
+      .concat(sums.filter(function (s) { return s.level === null; }));
+    var prio = {}; order.forEach(function (o) { prio[o.area] = o.priority; });
+    var tagText = { 'act-first': 'Act here first', steady: 'About the middle', strength: 'A strength' };
+    $('report').innerHTML = ranked.map(function (s) {
+      var area = D.AREAS.filter(function (a) { return a.id === s.area; })[0];
+      var rows = s.items.map(function (sum) {
+        var item = D.ITEMS.filter(function (i) { return i.id === sum.item; })[0];
+        var dots = sum.answers.map(function (a) { return { value: a.value, confidence: a.confidence, name: memberName(a.member) }; });
+        var who = sum.answers.map(function (a) { return memberName(a.member) + ' ' + a.value + (a.confidence === 'low' ? ' (low confidence)' : ''); }).join(', ');
+        var flags = L.flagsForItem(sum, state.members.length, memberName).map(function (f) {
+          return '<div class="flag"><span class="mark">Noticed</span><span>' + esc(f.text) + '</span></div>';
+        }).join('');
+        return '<div class="item"><div>' + curveSvg({ selected: sum.median !== null ? Math.round(sum.median) : 0, dots: dots, label: item.title + '. ' + (who || 'No answers in this view.') }) + '</div>' +
+          '<div class="stack"><h4>' + esc(item.title) + '</h4><p>' + (sum.median !== null ? 'Family middle: <b>' + sum.median + '</b>. ' + esc(who) + '.' : 'No answers in this view.') + '</p>' + flags + '</div></div>';
+      }).join('<hr>');
+      var p = prio[s.area];
+      return '<div class="card"><div class="row"><h3>' + esc(s.name) + '</h3>' + (p ? '<span class="tag">' + tagText[p] + '</span>' : '') + '</div>' + rows +
+        '<div class="note"><p><b>A next step.</b> ' + esc(area.next) + '</p><p class="refs">' + refsHtml(area.s) + '</p></div></div>';
+    }).join('');
+  }
+
+  /* ---------- packets ---------- */
+  var DOC_FIELDS = { 'd-about': 'about', 'd-from': 'from', 'd-noticed': 'noticed', 'd-worry': 'worry', 'd-well': 'well', 'd-own': 'own', 'd-meds': 'meds', 'd-ask': 'ask', 'd-reach': 'reach' };
+  var NOTE_FIELDS = { 'n-to': 'to', 'n-from': 'from', 'n-love': 'love', 'n-seen': 'seen', 'n-change': 'change', 'n-ask': 'ask' };
+  function today() {
+    try { return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (_) { return ''; }
+  }
+  function renderPacketOutputs() {
+    var lines = L.reflectionLines(D.AREAS, D.ITEMS, state.responses, { highOnly: state.view === 'high' });
+    $('doc-out').value = L.buildDoctorPacket(state.doc, { date: today(), reflection: lines });
+    $('note-out').value = L.buildFamilyNote(state.note);
+  }
+  function renderPackets() {
+    Object.keys(DOC_FIELDS).forEach(function (id) { $(id).value = state.doc[DOC_FIELDS[id]] || ''; });
+    Object.keys(NOTE_FIELDS).forEach(function (id) { $(id).value = state.note[NOTE_FIELDS[id]] || ''; });
+    $('d-self-yes').checked = state.doc.self === 'yes'; $('d-self-no').checked = state.doc.self !== 'yes';
+    $('d-knows-yes').checked = state.doc.knows === 'yes'; $('d-knows-no').checked = state.doc.knows !== 'yes';
+    $('d-reflect').checked = !!state.doc.reflect; $('n-link').checked = !!state.note.link;
+    $('packet-example-tag').hidden = !state.docExample;
+    renderPacketOutputs();
+  }
+
+  /* ---------- community ---------- */
+  function renderPosts() {
+    $('posts').innerHTML = state.posts.map(function (p) {
+      return '<div class="post"><div class="row"><span class="who">' + esc(p.name) + '</span>' + (p.example ? '<span class="tag tag-example">Example</span>' : '<span class="tag">Saved on this device</span>') + '</div><p>' + esc(p.text) + '</p></div>';
+    }).join('') || '<p class="muted">No posts yet. Yours can be the first.</p>';
+  }
+
+  /* ---------- page for the family member ---------- */
+  var WHO = {
+    one: '<p><b>One person’s worry is one person’s view.</b> It does not make them right, and it does not make them your enemy. If you want to, ask them what exactly they have noticed, and tell them what you have noticed about them.</p><p>Look around as much as you like. Nothing here will label you.</p>',
+    many: '<p><b>When several people you respect say the same thing for weeks, it wears you down.</b> It can feel like being ganged up on. We are not here to join in.</p><p>We told your family that they answer questions about themselves too, and that they may have parts of this wrong. Our offer: say your piece below, in full, and see what your family said about itself. You stay in charge of what happens next.</p>'
+  };
+  function renderWho() {
+    $('who-one').setAttribute('aria-pressed', String(state.say.who === 'one'));
+    $('who-many').setAttribute('aria-pressed', String(state.say.who === 'many'));
+    $('who-out').innerHTML = (WHO[state.say.who] || '<p class="muted">Choose one to see what we would say to you.</p>') +
+      (state.say.who ? '<p class="small">If things ever feel unsafe or too much, call or text 988. It is free and confidential, any hour.</p>' : '');
+  }
+  function renderSay() {
+    $('say-out').value = L.buildNoteBack(state.say);
+  }
+  function setupMic() {
+    var btn = $('say-mic'), status = $('say-mic-status'), box = $('say-text');
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!R) { btn.hidden = true; say(status, 'Talking is not available in this browser. Type in the box above.', true); return; }
+    var rec = null, on = false;
+    function end(msg, isErr, hide) {
+      on = false; rec = null;
+      btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Start talking';
+      if (hide) btn.hidden = true;
+      if (msg) say(status, msg, isErr);
+    }
+    btn.addEventListener('click', function () {
+      if (on && rec) { try { rec.stop(); } catch (_) { end('Stopped. Read your words over and fix anything the microphone got wrong.'); } return; }
+      try {
+        rec = new R();
+        rec.lang = navigator.language || 'en-US'; rec.continuous = true; rec.interimResults = false;
+        rec.onstart = function () { on = true; btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop talking'; say(status, 'Listening. Your browser may process the audio with its own speech service.'); };
+        rec.onresult = function (e) {
+          var words = [];
+          for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal && e.results[i][0]) words.push(e.results[i][0].transcript.trim());
+          if (words.length) {
+            box.value = (box.value + (box.value && !/\s$/.test(box.value) ? ' ' : '') + words.join(' '));
+            state.say.text = box.value; save(); renderSay();
+          }
+        };
+        rec.onerror = function () { end('The microphone is not available here. Type in the box above.', true, true); };
+        rec.onend = function () { if (on) end('Stopped. Read your words over and fix anything the microphone got wrong.'); };
+        rec.start();
+      } catch (_) { end('The microphone is not available here. Type in the box above.', true, true); }
+    });
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    $('menu-btn').addEventListener('click', function () { menuOpen = !menuOpen; syncMenu(); });
+    if (narrow.addEventListener) narrow.addEventListener('change', syncMenu);
+    window.addEventListener('hashchange', applyRoute);
+    window.addEventListener('resize', drawWeb);
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(drawWeb, function () {});
+
+    document.addEventListener('click', function (e) {
+      var q = e.target.closest ? e.target.closest('[data-q]') : null;
+      if (q) { selectQuestion(q.getAttribute('data-q'), true); return; }
+      var cp = e.target.closest ? e.target.closest('[data-copy]') : null;
+      if (cp) { var src = document.querySelector(cp.getAttribute('data-copy')); copyText(src ? src.textContent : '', $('nami-status')); return; }
+      var band = e.target.closest ? e.target.closest('rect[data-band]') : null;
+      if (band) { var card0 = band.closest('[data-item]'); if (card0) updateDraft(card0, Number(band.getAttribute('data-band'))); return; }
+      var sv = e.target.closest ? e.target.closest('[data-save]') : null;
+      if (sv) { var card = sv.closest('[data-item]'); if (card) saveAnswer(card, sv.getAttribute('data-save')); }
+    });
+    $('q-search').addEventListener('input', renderQuestions);
+    $('q-search-form').addEventListener('submit', function (e) { e.preventDefault(); renderQuestions(); });
+
+    $('items').addEventListener('input', function (e) {
+      if (e.target && e.target.type === 'range') updateDraft(e.target.closest('[data-item]'), Number(e.target.value));
+    });
+    $('member-select').addEventListener('change', function (e) { if (e.target.value) { state.current = e.target.value; save(); renderMembers(); renderItems(); } });
+    $('member-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('member-name').value.trim();
+      if (!name) { say($('member-status'), 'Type a first name or initials, then add.', true); return; }
+      var id = 'm' + Date.now().toString(36);
+      state.members.push({ id: id, name: name }); state.current = id; $('member-name').value = '';
+      save(); say($('member-status'), name + ' added. Their questions are below.');
+      renderMembers(); renderItems(); renderReport();
+    });
+    $('clear-example').addEventListener('click', function () { $('clear-confirm').hidden = false; });
+    $('clear-no').addEventListener('click', function () { $('clear-confirm').hidden = true; });
+    $('clear-yes').addEventListener('click', function () {
+      state.example = false; state.members = []; state.responses = []; state.current = ''; drafts = {};
+      $('clear-confirm').hidden = true; save(); renderMembers(); renderItems(); renderReport();
+      try { $('member-name').focus(); } catch (_) {}
+    });
+    $('view-all').addEventListener('change', function () { state.view = 'all'; save(); renderReport(); });
+    $('view-high').addEventListener('change', function () { state.view = 'high'; save(); renderReport(); });
+
+    $('doc-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('note-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('doc-form').addEventListener('input', function (e) {
+      var t = e.target;
+      if (DOC_FIELDS[t.id]) state.doc[DOC_FIELDS[t.id]] = t.value;
+      state.doc.self = $('d-self-yes').checked ? 'yes' : 'no';
+      state.doc.knows = $('d-knows-yes').checked ? 'yes' : 'no';
+      state.doc.reflect = $('d-reflect').checked;
+      save(); renderPacketOutputs();
+    });
+    $('note-form').addEventListener('input', function (e) {
+      var t = e.target;
+      if (NOTE_FIELDS[t.id]) state.note[NOTE_FIELDS[t.id]] = t.value;
+      state.note.link = $('n-link').checked;
+      save(); renderPacketOutputs();
+    });
+    $('doc-form').addEventListener('change', function () { state.doc.self = $('d-self-yes').checked ? 'yes' : 'no'; state.doc.knows = $('d-knows-yes').checked ? 'yes' : 'no'; state.doc.reflect = $('d-reflect').checked; save(); renderPacketOutputs(); });
+    $('note-form').addEventListener('change', function () { state.note.link = $('n-link').checked; save(); renderPacketOutputs(); });
+    $('doc-copy').addEventListener('click', function () { copyText($('doc-out').value, $('doc-status'), $('doc-out')); });
+    $('note-copy').addEventListener('click', function () { copyText($('note-out').value, $('note-status'), $('note-out')); });
+    $('packet-clear').addEventListener('click', function () {
+      state.doc = { about: '', from: '', self: 'no', knows: 'no', noticed: '', worry: '', well: '', own: '', meds: '', ask: '', reach: '', reflect: true };
+      state.note = { to: '', from: '', love: '', seen: '', change: '', ask: '', link: true };
+      state.docExample = false; save(); renderPackets(); say($('packet-clear-status'), 'Forms cleared. Start with your own words.');
+    });
+
+    $('post-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = $('post-text').value.trim(), name = $('post-name').value.trim() || 'A family member';
+      if (!text) { say($('post-status'), 'Write something first, then post.', true); return; }
+      state.posts.unshift({ name: name, text: text, example: false }); $('post-text').value = '';
+      save(); renderPosts(); say($('post-status'), 'Posted to the demo board on this device. Nobody else can see it.');
+    });
+
+    $('who-one').addEventListener('click', function () { state.say.who = 'one'; save(); renderWho(); });
+    $('who-many').addEventListener('click', function () { state.say.who = 'many'; save(); renderWho(); });
+    $('say-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('say-form').addEventListener('input', function () {
+      state.say.name = $('say-name').value; state.say.text = $('say-text').value; state.say.ask = $('say-ask').value;
+      save(); renderSay();
+    });
+    $('say-copy').addEventListener('click', function () { copyText($('say-out').value, $('say-status'), $('say-out')); });
+
+    $('fb-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.feedback = $('fb-text').value; save();
+      say($('fb-status'), state.feedback.trim() ? 'Saved on this device. Thank you. Press Send to our team, or copy it.' : 'Write your feedback first, then save.', !state.feedback.trim());
+    });
+    $('fb-send').addEventListener('click', function () {
+      var t = $('fb-text').value.trim();
+      if (!t) { say($('fb-status'), 'Write your feedback first, then send.', true); return; }
+      var b = this; b.disabled = true; say($('fb-status'), 'Sending.');
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ access_key: '436d16c6-bfff-4931-aace-95f12a6726ad', subject: 'acureforpsychosis.com: feedback', from_name: 'acureforpsychosis.com', message: t }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { b.disabled = false; say($('fb-status'), j && j.success ? 'Sent to our team. Thank you.' : 'That did not send. Your feedback is still here, so please try again or copy it.', !(j && j.success)); })
+        .catch(function () { b.disabled = false; say($('fb-status'), 'That did not send. Your feedback is still here, so please try again or copy it.', true); });
+    });
+    $('fb-copy').addEventListener('click', function () {
+      if (!$('fb-text').value.trim()) { say($('fb-status'), 'There is nothing to copy yet.', true); return; }
+      copyText($('fb-text').value, $('fb-status'), $('fb-text'));
+    });
+
+    $('wipe').addEventListener('click', function () { $('wipe-confirm').hidden = false; });
+    $('wipe-no').addEventListener('click', function () { $('wipe-confirm').hidden = true; });
+    $('wipe-yes').addEventListener('click', function () {
+      try { window.localStorage.removeItem(KEY); } catch (_) {}
+      if (saveTimer) clearTimeout(saveTimer);
+      state = seed(); drafts = {};
+      $('wipe-confirm').hidden = true;
+      initFields(); applyRoute(); renderPosts(); renderWho(); renderSay();
+      say($('wipe-status'), 'Erased. The example data is back.');
+    });
+  }
+
+  function initFields() {
+    $('say-name').value = state.say.name || ''; $('say-text').value = state.say.text || ''; $('say-ask').value = state.say.ask || '';
+    $('fb-text').value = state.feedback || '';
+  }
+
+  fillStatic();
+  initFields();
+  bind();
+  setupMic();
+  renderPosts(); renderWho(); renderSay();
+  renderMembers(); renderItems(); renderReport(); renderPackets();
+  applyRoute();
+})();
+</script>
+
+</body></html>

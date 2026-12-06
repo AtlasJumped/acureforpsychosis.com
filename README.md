@@ -1,3 +1,7 @@
-# HMR experiment site template
+# acureforpsychosis.com
 
-Every HMR experiment site is a copy of this repository. The page is a shell: its text, style and bottom dock load from https://hmrfamily.life/x/, where sites.json holds one entry per domain. To change all experiment sites at once, edit the files in hmrfamily.life/x/.
+A free place for families of someone living with psychosis. No cure for everyone's psychosis exists, and this site does not claim one.
+
+One page, no build step: `index.html` holds the text, the sources, and the code. Nothing a visitor types leaves their browser, except the feedback box when they press "Send to our team".
+
+Built from Leo's draft of 2026-12-02. Changes made when it went live on 2026-12-05 are in the commit message.
